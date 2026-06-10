@@ -78,7 +78,12 @@ async function getProductionAppShell(request: Request) {
   const indexHtml = await fileResponse("/index.html");
   if (indexHtml) return indexHtml;
 
-  return index;
+  return new Response("Run `bun run build` before starting the production server.\n", {
+    status: 503,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+    },
+  });
 }
 
 async function getLocaleFile(locale: string) {
@@ -227,12 +232,15 @@ const server = serve({
       },
     },
 
-    "/*": {
-      GET(request) {
-        if (isProduction) return getProductionAppShell(request);
-        return index;
-      },
-    },
+    ...(isProduction
+      ? {
+          "/*": {
+            GET: getProductionAppShell,
+          },
+        }
+      : {
+          "/*": index,
+        }),
   },
 
   development: Bun.env.NODE_ENV !== "production" && {
