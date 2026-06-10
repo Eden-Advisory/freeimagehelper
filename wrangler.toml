@@ -1,0 +1,38 @@
+name = "free-image-helper"
+main = "worker/index.ts"
+compatibility_date = "2026-06-10"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "freeimagehelper.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.freeimagehelper.com"
+custom_domain = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/robots.txt", "/sitemap.xml", "/llms.txt", "/ads.txt"]
+
+[vars]
+# Set this to the deployed Bun service that runs src/index.ts.
+BUN_IMAGE_ORIGIN = "https://images.freeimagehelper.com"
+SITE_URL = "https://freeimagehelper.com"
+ADSENSE_CLIENT = "ca-pub-6440987261272254"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.01

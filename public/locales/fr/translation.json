@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "title": "Free Image Helper - Redimensionner, convertir et compresser des images en ligne",
+    "description": "Free Image Helper redimensionne, convertit et compresse des images en ligne sans compte. Convertissez des images en WebP, JPEG, PNG, AVIF ou HEIC.",
+    "ogDescription": "Un outil entièrement gratuit pour redimensionner, convertir et compresser des images. Aucun compte requis.",
+    "twitterDescription": "Redimensionnez des images, convertissez-les en WebP, JPEG, PNG, AVIF ou HEIC, puis téléchargez le résultat sans inscription."
+  },
+  "app": {
+    "name": "Free Image Helper",
+    "tagline": "Outils d'image entièrement gratuits. Aucun compte requis.",
+    "description": "Redimensionnez des images, convertissez-les en WebP, JPEG, PNG, AVIF ou HEIC, et compressez les fichiers avec l'utilitaire d'image natif de Bun. Importez, choisissez des réglages simples, puis téléchargez le résultat."
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "languages": {
+    "en": "Anglais",
+    "es": "Espagnol",
+    "fr": "Français",
+    "de": "Allemand",
+    "zh": "Chinois",
+    "hi": "Hindi",
+    "ko": "Coréen",
+    "ja": "Japonais"
+  },
+  "badges": {
+    "noSignUp": "Sans inscription",
+    "noPaywall": "Sans paywall",
+    "noStoredFiles": "Aucun fichier stocké"
+  },
+  "source": {
+    "empty": "Choisissez une image pour commencer.",
+    "summary": "{{name}} ({{size}})"
+  },
+  "errors": {
+    "chooseImage": "Choisissez une image avant de convertir.",
+    "convertFailed": "L'image n'a pas pu être convertie.",
+    "unsupportedFormat": "Cette image ou ce format de sortie n'est pas pris en charge par ce serveur. Essayez WebP, JPEG ou PNG.",
+    "tooLargeToProcess": "Cette image est trop grande pour être traitée ici. Essayez une image plus petite ou redimensionnez-la avant l'import.",
+    "unreadableImage": "Ce fichier ne semble pas être une image lisible.",
+    "processingFailed": "L'image n'a pas pu être traitée. Essayez un autre fichier ou des réglages plus simples.",
+    "uploadOneImage": "Importez un seul fichier image.",
+    "uploadImageFormat": "Importez une image JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP ou TIFF.",
+    "maxSize": "Les images doivent faire 25 Mo ou moins."
+  },
+  "form": {
+    "convertTitle": "Convertir une image",
+    "imageFile": "Fichier image",
+    "dropPrompt": "Déposez une image ici ou choisissez un fichier",
+    "dropHint": "JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP ou TIFF.",
+    "removeImage": "Supprimer l'image",
+    "fastPresets": "Préréglages rapides",
+    "format": "Format",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "auto": "Auto",
+    "quality": "Qualité",
+    "advancedSettings": "Réglages avancés",
+    "resizeFit": "Mode de redimensionnement",
+    "withoutEnlargement": "Ne pas agrandir les petites images",
+    "rotate90": "Pivoter de 90",
+    "flipVertical": "Retourner verticalement",
+    "flipHorizontal": "Retourner horizontalement",
+    "brightness": "Luminosité",
+    "saturation": "Saturation",
+    "formatExtras": "Options de format",
+    "losslessWebp": "WebP sans perte",
+    "progressiveJpeg": "JPEG progressif",
+    "palettePng": "PNG avec palette",
+    "pngDither": "Tramage PNG",
+    "pngCompression": "Compression PNG",
+    "pngColors": "Couleurs PNG"
+  },
+  "presets": {
+    "web": "Image web",
+    "avatar": "Avatar carré",
+    "original": "Même taille",
+    "png": "Petit PNG"
+  },
+  "formats": {
+    "webp": "WebP",
+    "jpeg": "JPEG",
+    "png": "PNG",
+    "avif": "AVIF",
+    "heic": "HEIC"
+  },
+  "fit": {
+    "inside": "Contenir",
+    "fill": "Remplir la taille exacte"
+  },
+  "actions": {
+    "processing": "Traitement de l'image",
+    "createImage": "Créer une image {{format}}",
+    "downloadImage": "Télécharger l'image"
+  },
+  "preview": {
+    "title": "Aperçu et téléchargement",
+    "original": "Original",
+    "result": "Résultat",
+    "uploadEmpty": "L'aperçu de votre image apparaîtra ici.",
+    "resultEmpty": "Votre image convertie apparaîtra ici.",
+    "originalAlt": "Aperçu de l'image originale",
+    "resultAlt": "Aperçu de l'image convertie",
+    "waitingDownload": "Le fichier converti sera prêt au téléchargement dès que Bun aura terminé le traitement de l'image."
+  },
+  "metrics": {
+    "output": "Sortie",
+    "fileSize": "Taille du fichier",
+    "newSize": "Nouvelle taille",
+    "original": "Original"
+  },
+  "searchTasks": {
+    "title": "Tâches d'image gratuites recherchées",
+    "resize": "Redimensionner une image en ligne gratuitement sans créer de compte.",
+    "webp": "Convertir une image en WebP pour obtenir un fichier web plus léger.",
+    "compress": "Compresser un JPEG ou un PNG en conservant la netteté.",
+    "avatar": "Créer une photo de profil carrée à partir d'un seul import."
+  },
+  "searchIntentIndex": {
+    "title": "Outils d'image gratuits populaires"
+  },
+  "searchIntentDetail": {
+    "eyebrow": "Outil d'image gratuit"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": {
+      "free": {
+        "question": "Free Image Helper est-il gratuit ?",
+        "answer": "Oui. L'outil est gratuit et ne nécessite aucun compte."
+      },
+      "storage": {
+        "question": "Les images importées sont-elles stockées ?",
+        "answer": "Non. Les images sont traitées en mémoire par le service d'image Bun et ne sont pas stockées par l'app."
+      },
+      "formats": {
+        "question": "Quels formats d'image puis-je créer ?",
+        "answer": "Vous pouvez exporter en WebP, JPEG, PNG, AVIF ou HEIC lorsque le serveur en cours d'exécution prend en charge le format choisi."
+      },
+      "uploadSize": {
+        "question": "Quelle taille d'import est prise en charge ?",
+        "answer": "L'app accepte une image à la fois jusqu'à 25 Mo."
+      }
+    }
+  },
+  "workflow": {
+    "title": "Flux d'image rapide",
+    "steps": {
+      "upload": "Importez une image par glisser-déposer ou avec le sélecteur de fichier.",
+      "choose": "Choisissez un format, une taille, une qualité et, si besoin, un recadrage ou une rotation.",
+      "download": "Téléchargez l'image convertie une fois le traitement en mémoire terminé."
+    }
+  },
+  "intentPages": {
+    "resize-image-online-free": {
+      "phrase": "redimensionner une image en ligne gratuitement",
+      "title": "Redimensionner Une Image En Ligne Gratuitement",
+      "summary": "Utilisez le redimensionneur gratuit pour modifier la largeur ou la hauteur, conserver les proportions et éviter d'agrandir les petits originaux.",
+      "steps": {
+        "one": "Importez une image.",
+        "two": "Définissez une largeur, une hauteur ou un recadrage carré.",
+        "three": "Téléchargez l'image redimensionnée."
+      }
+    },
+    "compress-image-online": {
+      "phrase": "compresser une image en ligne",
+      "title": "Compresser Une Image En Ligne Gratuitement",
+      "summary": "Choisissez la qualité, les réglages de palette PNG ou l'export WebP pour créer des fichiers plus légers pour sites web, formulaires et e-mails.",
+      "steps": {
+        "one": "Importez une image jusqu'à 25 Mo.",
+        "two": "Choisissez une sortie WebP, JPEG, PNG, AVIF ou HEIC.",
+        "three": "Ajustez la qualité et téléchargez le fichier compressé."
+      }
+    },
+    "convert-image-to-webp": {
+      "phrase": "convertir une image en WebP",
+      "title": "Convertir Une Image En WebP Gratuitement",
+      "summary": "WebP est un choix pratique pour des images de site plus légères, photos produit, photos de profil et contenus importés.",
+      "steps": {
+        "one": "Importez votre image source.",
+        "two": "Gardez WebP sélectionné ou choisissez WebP sans perte.",
+        "three": "Téléchargez l'image WebP convertie."
+      }
+    },
+    "image-converter-online-free": {
+      "phrase": "convertisseur d'images en ligne gratuit",
+      "title": "Convertisseur D'Images En Ligne Gratuit",
+      "summary": "Convertissez un import en format prêt pour le web tout en gardant les contrôles de taille, recadrage, rotation, luminosité et saturation.",
+      "steps": {
+        "one": "Importez une image.",
+        "two": "Choisissez le format de sortie.",
+        "three": "Appliquez les réglages optionnels de taille ou de qualité, puis téléchargez."
+      }
+    },
+    "heic-to-jpg": {
+      "phrase": "HEIC vers JPG",
+      "title": "Convertisseur HEIC Vers JPG Gratuit",
+      "summary": "Transformez des photos HEIC en fichiers JPG largement compatibles pour formulaires, sites web, pièces jointes et profils.",
+      "steps": {
+        "one": "Importez une image HEIC.",
+        "two": "Choisissez la sortie JPEG.",
+        "three": "Téléchargez le fichier JPG."
+      }
+    },
+    "jpg-to-png": {
+      "phrase": "JPG vers PNG",
+      "title": "Convertisseur JPG Vers PNG Gratuit",
+      "summary": "Créez des fichiers PNG depuis des imports JPG lorsque vous avez besoin d'une sortie PNG pour outils de design, formulaires ou retouche d'image.",
+      "steps": {
+        "one": "Importez un fichier JPG ou JPEG.",
+        "two": "Choisissez la sortie PNG.",
+        "three": "Téléchargez l'image PNG."
+      }
+    },
+    "png-to-jpg": {
+      "phrase": "PNG vers JPG",
+      "title": "Convertisseur PNG Vers JPG Gratuit",
+      "summary": "Utilisez la sortie JPEG lorsqu'un site ou formulaire exige un JPG, ou lorsqu'une image photo plus légère est préférable au PNG.",
+      "steps": {
+        "one": "Importez un fichier PNG.",
+        "two": "Choisissez la sortie JPEG et la qualité.",
+        "three": "Téléchargez l'image JPG."
+      }
+    },
+    "make-square-profile-photo": {
+      "phrase": "créer une photo de profil carrée",
+      "title": "Créer Une Photo De Profil Carrée Gratuitement",
+      "summary": "Utilisez le préréglage avatar pour créer une image carrée pour réseaux sociaux, annuaires d'équipe, formulaires et profils.",
+      "steps": {
+        "one": "Importez un portrait ou une photo.",
+        "two": "Choisissez le préréglage avatar.",
+        "three": "Téléchargez la photo de profil carrée."
+      }
+    }
+  },
+  "info": {
+    "resize": {
+      "title": "Redimensionner Une Image En Ligne Gratuitement",
+      "body": "Définissez une largeur ou une hauteur, conservez les proportions et téléchargez une image plus légère pour les sites web, formulaires, photos de profil et e-mails."
+    },
+    "webp": {
+      "title": "Convertir Une Image En WebP",
+      "body": "WebP est un bon choix par défaut pour des pages rapides. Vous pouvez aussi exporter en JPEG, PNG, AVIF ou HEIC lorsque le serveur le prend en charge."
+    },
+    "free": {
+      "title": "Aucun Compte Requis",
+      "body": "L'outil est gratuit. Les revenus peuvent venir des emplacements AdSense, afin que les utilisateurs puissent convertir des images sans inscription."
+    }
+  },
+  "ads": {
+    "advertisement": "Publicité",
+    "space": "Espace AdSense"
+  }
+}

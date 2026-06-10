@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "title": "Free Image Helper - オンラインで画像をリサイズ、変換、圧縮",
+    "description": "Free Image Helper は、アカウント不要でオンライン画像のリサイズ、変換、圧縮ができます。画像を WebP、JPEG、PNG、AVIF、HEIC に変換できます。",
+    "ogDescription": "画像のリサイズ、変換、圧縮に使える完全無料のツールです。アカウントは不要です。",
+    "twitterDescription": "画像をリサイズし、WebP、JPEG、PNG、AVIF、HEIC に変換して、登録なしで結果をダウンロードできます。"
+  },
+  "app": {
+    "name": "Free Image Helper",
+    "tagline": "完全無料の画像ツール。アカウントは不要です。",
+    "description": "画像をリサイズし、WebP、JPEG、PNG、AVIF、HEIC に変換し、Bun のネイティブ画像ユーティリティでファイルを圧縮します。アップロードして、簡単な設定を選び、結果をダウンロードできます。"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "languages": {
+    "en": "英語",
+    "es": "スペイン語",
+    "fr": "フランス語",
+    "de": "ドイツ語",
+    "zh": "中国語",
+    "hi": "ヒンディー語",
+    "ko": "韓国語",
+    "ja": "日本語"
+  },
+  "badges": {
+    "noSignUp": "登録不要",
+    "noPaywall": "有料壁なし",
+    "noStoredFiles": "ファイル保存なし"
+  },
+  "source": {
+    "empty": "開始するには画像を選択してください。",
+    "summary": "{{name}} ({{size}})"
+  },
+  "errors": {
+    "chooseImage": "変換する前に画像を選択してください。",
+    "convertFailed": "画像を変換できませんでした。",
+    "unsupportedFormat": "この画像または出力形式は、このサーバーではサポートされていません。WebP、JPEG、PNG を試してください。",
+    "tooLargeToProcess": "この画像はここで処理するには大きすぎます。より小さい画像を使うか、アップロード前にリサイズしてください。",
+    "unreadableImage": "読み取れる画像ファイルではないようです。",
+    "processingFailed": "画像を処理できませんでした。別のファイルまたはより簡単な設定を試してください。",
+    "uploadOneImage": "画像ファイルを1つアップロードしてください。",
+    "uploadImageFormat": "JPEG、PNG、WebP、HEIC、AVIF、GIF、BMP、TIFF の画像をアップロードしてください。",
+    "maxSize": "画像は 25 MB 以下である必要があります。"
+  },
+  "form": {
+    "convertTitle": "画像を変換",
+    "imageFile": "画像ファイル",
+    "dropPrompt": "ここに画像をドロップするか、ファイルを選択",
+    "dropHint": "JPEG、PNG、WebP、HEIC、AVIF、GIF、BMP、TIFF。",
+    "removeImage": "画像を削除",
+    "fastPresets": "クイックプリセット",
+    "format": "形式",
+    "width": "幅",
+    "height": "高さ",
+    "auto": "自動",
+    "quality": "品質",
+    "advancedSettings": "詳細設定",
+    "resizeFit": "リサイズ方法",
+    "withoutEnlargement": "小さい画像を拡大しない",
+    "rotate90": "90度回転",
+    "flipVertical": "上下反転",
+    "flipHorizontal": "左右反転",
+    "brightness": "明るさ",
+    "saturation": "彩度",
+    "formatExtras": "形式オプション",
+    "losslessWebp": "ロスレス WebP",
+    "progressiveJpeg": "プログレッシブ JPEG",
+    "palettePng": "パレット PNG",
+    "pngDither": "PNG ディザ",
+    "pngCompression": "PNG 圧縮",
+    "pngColors": "PNG 色数"
+  },
+  "presets": {
+    "web": "Web 画像",
+    "avatar": "正方形アバター",
+    "original": "同じサイズ",
+    "png": "小さい PNG"
+  },
+  "formats": {
+    "webp": "WebP",
+    "jpeg": "JPEG",
+    "png": "PNG",
+    "avif": "AVIF",
+    "heic": "HEIC"
+  },
+  "fit": {
+    "inside": "内側に収める",
+    "fill": "正確なサイズに合わせる"
+  },
+  "actions": {
+    "processing": "画像を処理中",
+    "createImage": "{{format}} 画像を作成",
+    "downloadImage": "画像をダウンロード"
+  },
+  "preview": {
+    "title": "プレビューとダウンロード",
+    "original": "元画像",
+    "result": "結果",
+    "uploadEmpty": "アップロードした画像のプレビューがここに表示されます。",
+    "resultEmpty": "変換後の画像がここに表示されます。",
+    "originalAlt": "元画像のプレビュー",
+    "resultAlt": "変換後画像のプレビュー",
+    "waitingDownload": "Bun の画像パイプラインが完了すると、変換済みファイルをダウンロードできます。"
+  },
+  "metrics": {
+    "output": "出力",
+    "fileSize": "ファイルサイズ",
+    "newSize": "新しいサイズ",
+    "original": "元画像"
+  },
+  "searchTasks": {
+    "title": "よく検索される無料画像タスク",
+    "resize": "アカウントを作成せずにオンラインで無料リサイズ。",
+    "webp": "Web サイト用に小さいファイルへ、画像を WebP に変換。",
+    "compress": "見やすさを保ちながら JPEG または PNG を圧縮。",
+    "avatar": "1回のアップロードで正方形のプロフィール写真を作成。"
+  },
+  "searchIntentIndex": {
+    "title": "人気の無料画像ツール"
+  },
+  "searchIntentDetail": {
+    "eyebrow": "無料画像ツール"
+  },
+  "faq": {
+    "title": "よくある質問",
+    "items": {
+      "free": {
+        "question": "Free Image Helper は無料ですか？",
+        "answer": "はい。このツールは無料で利用でき、アカウントは不要です。"
+      },
+      "storage": {
+        "question": "アップロードした画像は保存されますか？",
+        "answer": "いいえ。画像は Bun 画像サービスによってメモリ内で処理され、アプリには保存されません。"
+      },
+      "formats": {
+        "question": "どの画像形式を作成できますか？",
+        "answer": "実行中のサーバーが選択した形式をサポートしている場合、WebP、JPEG、PNG、AVIF、HEIC を書き出せます。"
+      },
+      "uploadSize": {
+        "question": "対応しているアップロードサイズは？",
+        "answer": "アプリは一度に 25 MB までの画像を1つ受け付けます。"
+      }
+    }
+  },
+  "workflow": {
+    "title": "高速な画像ワークフロー",
+    "steps": {
+      "upload": "ドラッグ＆ドロップまたはファイル選択で画像を1つアップロードします。",
+      "choose": "形式、サイズ、品質、必要に応じて切り抜きや回転設定を選びます。",
+      "download": "メモリ内処理が完了したら、変換済み画像をダウンロードします。"
+    }
+  },
+  "intentPages": {
+    "resize-image-online-free": {
+      "phrase": "オンラインで画像を無料リサイズ",
+      "title": "オンラインで画像を無料リサイズ",
+      "summary": "無料の画像リサイズツールで幅や高さを変更し、縦横比を保ち、小さい元画像の拡大を避けられます。",
+      "steps": {
+        "one": "画像を1つアップロードします。",
+        "two": "幅、高さ、または正方形切り抜きプリセットを設定します。",
+        "three": "リサイズ済み画像をダウンロードします。"
+      }
+    },
+    "compress-image-online": {
+      "phrase": "オンラインで画像を圧縮",
+      "title": "オンラインで画像を無料圧縮",
+      "summary": "品質、PNG パレット設定、WebP 書き出しを選び、Web サイト、フォーム、メール向けに小さい画像ファイルを作成できます。",
+      "steps": {
+        "one": "最大 25 MB の画像をアップロードします。",
+        "two": "WebP、JPEG、PNG、AVIF、HEIC の出力を選びます。",
+        "three": "品質を調整して圧縮ファイルをダウンロードします。"
+      }
+    },
+    "convert-image-to-webp": {
+      "phrase": "画像を WebP に変換",
+      "title": "画像を無料で WebP に変換",
+      "summary": "WebP は、より小さい Web サイト画像、商品写真、プロフィール写真、コンテンツアップロードに実用的な標準形式です。",
+      "steps": {
+        "one": "元画像をアップロードします。",
+        "two": "WebP を選択したままにするか、ロスレス WebP を選びます。",
+        "three": "変換された WebP 画像をダウンロードします。"
+      }
+    },
+    "image-converter-online-free": {
+      "phrase": "オンライン無料画像変換",
+      "title": "オンライン無料画像変換",
+      "summary": "1回のアップロードを Web 向け画像形式に変換しながら、リサイズ、切り抜き、回転、明るさ、彩度の操作を同じ流れで使えます。",
+      "steps": {
+        "one": "画像を1つアップロードします。",
+        "two": "出力形式を選びます。",
+        "three": "必要に応じてサイズや品質を設定し、ダウンロードします。"
+      }
+    },
+    "heic-to-jpg": {
+      "phrase": "HEIC から JPG",
+      "title": "無料 HEIC から JPG 変換",
+      "summary": "HEIC 写真をフォーム、Web サイト、メール添付、プロフィールアップロードで広く使える JPG ファイルに変換します。",
+      "steps": {
+        "one": "HEIC 画像をアップロードします。",
+        "two": "JPEG 出力を選びます。",
+        "three": "JPG ファイルをダウンロードします。"
+      }
+    },
+    "jpg-to-png": {
+      "phrase": "JPG から PNG",
+      "title": "無料 JPG から PNG 変換",
+      "summary": "デザインツール、フォーム、画像編集ワークフローで PNG 出力が必要なとき、JPG アップロードから PNG ファイルを作成します。",
+      "steps": {
+        "one": "JPG または JPEG ファイルをアップロードします。",
+        "two": "PNG 出力を選びます。",
+        "three": "PNG 画像をダウンロードします。"
+      }
+    },
+    "png-to-jpg": {
+      "phrase": "PNG から JPG",
+      "title": "無料 PNG から JPG 変換",
+      "summary": "サイトやフォームで JPG ファイルが必要な場合や、小さい写真向け画像が PNG より便利な場合は JPEG 出力を使います。",
+      "steps": {
+        "one": "PNG ファイルをアップロードします。",
+        "two": "JPEG 出力と品質を選びます。",
+        "three": "JPG 画像をダウンロードします。"
+      }
+    },
+    "make-square-profile-photo": {
+      "phrase": "正方形のプロフィール写真を作成",
+      "title": "正方形のプロフィール写真を無料作成",
+      "summary": "アバタープリセットを使い、SNS、チームディレクトリ、フォーム、プロフィール向けの正方形画像を作成できます。",
+      "steps": {
+        "one": "ポートレートまたは写真をアップロードします。",
+        "two": "アバタープリセットを選びます。",
+        "three": "正方形のプロフィール写真をダウンロードします。"
+      }
+    }
+  },
+  "info": {
+    "resize": {
+      "title": "オンラインで画像を無料リサイズ",
+      "body": "幅または高さを設定し、縦横比を保ったまま、Web サイト、フォーム、プロフィール写真、メール向けの小さい画像をダウンロードできます。"
+    },
+    "webp": {
+      "title": "画像を WebP に変換",
+      "body": "WebP は高速なページに便利な標準形式です。サーバーが対応している場合は、JPEG、PNG、AVIF、HEIC でも書き出せます。"
+    },
+    "free": {
+      "title": "アカウント不要",
+      "body": "このツールは無料で使えます。AdSense 配置から収益を得られるため、ユーザーは登録せずに画像を変換できます。"
+    }
+  },
+  "ads": {
+    "advertisement": "広告",
+    "space": "AdSense スペース"
+  }
+}

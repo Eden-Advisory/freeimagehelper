@@ -1,0 +1,26 @@
+@import "../styles/globals.css";
+
+@layer base {
+  :root {
+    @apply font-sans;
+  }
+
+  html {
+    @apply bg-slate-50;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-slate-50 text-foreground;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}

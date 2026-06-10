@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "title": "Free Image Helper - 在线调整大小、转换和压缩图片",
+    "description": "Free Image Helper 可在线调整、转换和压缩图片，无需账号。将图片转换为 WebP、JPEG、PNG、AVIF 或 HEIC。",
+    "ogDescription": "完全免费的图片调整、转换和压缩工具。无需账号。",
+    "twitterDescription": "调整图片大小，转换为 WebP、JPEG、PNG、AVIF 或 HEIC，并无需注册即可下载结果。"
+  },
+  "app": {
+    "name": "Free Image Helper",
+    "tagline": "完全免费的图片工具。无需账号。",
+    "description": "调整图片大小，转换为 WebP、JPEG、PNG、AVIF 或 HEIC，并使用 Bun 的原生图片工具压缩文件。上传图片，选择简单设置，然后下载结果。"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "languages": {
+    "en": "英语",
+    "es": "西班牙语",
+    "fr": "法语",
+    "de": "德语",
+    "zh": "中文",
+    "hi": "印地语",
+    "ko": "韩语",
+    "ja": "日语"
+  },
+  "badges": {
+    "noSignUp": "无需注册",
+    "noPaywall": "无付费墙",
+    "noStoredFiles": "不保存文件"
+  },
+  "source": {
+    "empty": "选择一张图片开始。",
+    "summary": "{{name}} ({{size}})"
+  },
+  "errors": {
+    "chooseImage": "请先选择图片再转换。",
+    "convertFailed": "无法转换该图片。",
+    "unsupportedFormat": "此服务器不支持该图片或输出格式。请尝试 WebP、JPEG 或 PNG。",
+    "tooLargeToProcess": "这张图片太大，无法在此处理。请尝试较小的图片，或在上传前先调整大小。",
+    "unreadableImage": "该文件看起来不是可读取的图片文件。",
+    "processingFailed": "无法处理该图片。请尝试其他文件或更简单的设置。",
+    "uploadOneImage": "请上传一个图片文件。",
+    "uploadImageFormat": "请上传 JPEG、PNG、WebP、HEIC、AVIF、GIF、BMP 或 TIFF 图片。",
+    "maxSize": "图片大小必须为 25 MB 或更小。"
+  },
+  "form": {
+    "convertTitle": "转换图片",
+    "imageFile": "图片文件",
+    "dropPrompt": "将图片拖到这里，或选择文件",
+    "dropHint": "JPEG、PNG、WebP、HEIC、AVIF、GIF、BMP 或 TIFF。",
+    "removeImage": "移除图片",
+    "fastPresets": "快速预设",
+    "format": "格式",
+    "width": "宽度",
+    "height": "高度",
+    "auto": "自动",
+    "quality": "质量",
+    "advancedSettings": "高级设置",
+    "resizeFit": "调整适配",
+    "withoutEnlargement": "不要放大小图片",
+    "rotate90": "旋转 90 度",
+    "flipVertical": "垂直翻转",
+    "flipHorizontal": "水平翻转",
+    "brightness": "亮度",
+    "saturation": "饱和度",
+    "formatExtras": "格式选项",
+    "losslessWebp": "无损 WebP",
+    "progressiveJpeg": "渐进式 JPEG",
+    "palettePng": "调色板 PNG",
+    "pngDither": "PNG 抖动",
+    "pngCompression": "PNG 压缩",
+    "pngColors": "PNG 颜色数"
+  },
+  "presets": {
+    "web": "网页图片",
+    "avatar": "方形头像",
+    "original": "相同尺寸",
+    "png": "小 PNG"
+  },
+  "formats": {
+    "webp": "WebP",
+    "jpeg": "JPEG",
+    "png": "PNG",
+    "avif": "AVIF",
+    "heic": "HEIC"
+  },
+  "fit": {
+    "inside": "适应范围",
+    "fill": "填满精确尺寸"
+  },
+  "actions": {
+    "processing": "正在处理图片",
+    "createImage": "创建 {{format}} 图片",
+    "downloadImage": "下载图片"
+  },
+  "preview": {
+    "title": "预览和下载",
+    "original": "原图",
+    "result": "结果",
+    "uploadEmpty": "你的上传预览会显示在这里。",
+    "resultEmpty": "转换后的图片会显示在这里。",
+    "originalAlt": "原始图片预览",
+    "resultAlt": "转换后图片预览",
+    "waitingDownload": "Bun 完成图片处理后，转换后的文件即可下载。"
+  },
+  "metrics": {
+    "output": "输出",
+    "fileSize": "文件大小",
+    "newSize": "新尺寸",
+    "original": "原始尺寸"
+  },
+  "searchTasks": {
+    "title": "人们常搜索的免费图片任务",
+    "resize": "无需创建账号即可免费在线调整图片大小。",
+    "webp": "将图片转换为 WebP，获得更小的网站文件。",
+    "compress": "压缩 JPEG 或 PNG，同时保持清晰。",
+    "avatar": "从一次上传制作方形头像。"
+  },
+  "searchIntentIndex": {
+    "title": "热门免费图片工具"
+  },
+  "searchIntentDetail": {
+    "eyebrow": "免费图片工具"
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": {
+      "free": {
+        "question": "Free Image Helper 免费吗？",
+        "answer": "是的。该工具免费使用，不需要账号。"
+      },
+      "storage": {
+        "question": "上传的图片会被保存吗？",
+        "answer": "不会。图片由 Bun 图片服务在内存中处理，应用不会保存它们。"
+      },
+      "formats": {
+        "question": "我可以创建哪些图片格式？",
+        "answer": "当运行中的服务器支持所选格式时，你可以导出 WebP、JPEG、PNG、AVIF 或 HEIC。"
+      },
+      "uploadSize": {
+        "question": "支持多大的上传文件？",
+        "answer": "应用每次接受一张最大 25 MB 的图片。"
+      }
+    }
+  },
+  "workflow": {
+    "title": "快速图片流程",
+    "steps": {
+      "upload": "通过拖放或文件选择器上传一张图片。",
+      "choose": "选择格式、尺寸、质量，以及可选的裁剪或旋转设置。",
+      "download": "内存处理完成后，下载转换后的图片。"
+    }
+  },
+  "intentPages": {
+    "resize-image-online-free": {
+      "phrase": "免费在线调整图片大小",
+      "title": "免费在线调整图片大小",
+      "summary": "使用免费图片调整工具更改宽度或高度，保持宽高比，并避免放大小原图。",
+      "steps": {
+        "one": "上传一张图片。",
+        "two": "设置宽度、高度或方形裁剪预设。",
+        "three": "下载调整后的图片。"
+      }
+    },
+    "compress-image-online": {
+      "phrase": "在线压缩图片",
+      "title": "免费在线压缩图片",
+      "summary": "选择质量、PNG 调色板设置或 WebP 导出，为网站、表单和电子邮件创建更小的图片文件。",
+      "steps": {
+        "one": "上传最大 25 MB 的图片。",
+        "two": "选择 WebP、JPEG、PNG、AVIF 或 HEIC 输出。",
+        "three": "调整质量并下载压缩文件。"
+      }
+    },
+    "convert-image-to-webp": {
+      "phrase": "将图片转换为 WebP",
+      "title": "免费将图片转换为 WebP",
+      "summary": "WebP 是创建更小网站图片、产品照片、头像和内容上传图片的实用默认格式。",
+      "steps": {
+        "one": "上传源图片。",
+        "two": "保持选择 WebP，或选择无损 WebP。",
+        "three": "下载转换后的 WebP 图片。"
+      }
+    },
+    "image-converter-online-free": {
+      "phrase": "免费在线图片转换器",
+      "title": "免费在线图片转换器",
+      "summary": "将一次上传转换为适合网页的图片格式，同时保留调整大小、裁剪、旋转、亮度和饱和度控制。",
+      "steps": {
+        "one": "上传一张图片。",
+        "two": "选择输出格式。",
+        "three": "应用可选的尺寸或质量设置并下载。"
+      }
+    },
+    "heic-to-jpg": {
+      "phrase": "HEIC 转 JPG",
+      "title": "免费 HEIC 转 JPG 转换器",
+      "summary": "将 HEIC 照片转换为广泛兼容的 JPG 文件，用于表单、网站、邮件附件和个人资料上传。",
+      "steps": {
+        "one": "上传一张 HEIC 图片。",
+        "two": "选择 JPEG 输出。",
+        "three": "下载 JPG 文件。"
+      }
+    },
+    "jpg-to-png": {
+      "phrase": "JPG 转 PNG",
+      "title": "免费 JPG 转 PNG 转换器",
+      "summary": "当设计工具、表单或图片编辑流程需要 PNG 输出时，从 JPG 上传创建 PNG 文件。",
+      "steps": {
+        "one": "上传 JPG 或 JPEG 文件。",
+        "two": "选择 PNG 输出。",
+        "three": "下载 PNG 图片。"
+      }
+    },
+    "png-to-jpg": {
+      "phrase": "PNG 转 JPG",
+      "title": "免费 PNG 转 JPG 转换器",
+      "summary": "当网站或表单需要 JPG 文件，或更小的照片风格图片比 PNG 更有用时，请使用 JPEG 输出。",
+      "steps": {
+        "one": "上传 PNG 文件。",
+        "two": "选择 JPEG 输出和质量。",
+        "three": "下载 JPG 图片。"
+      }
+    },
+    "make-square-profile-photo": {
+      "phrase": "制作方形头像",
+      "title": "免费制作方形头像",
+      "summary": "使用头像预设，为社交账号、团队目录、表单和个人资料创建方形个人图片。",
+      "steps": {
+        "one": "上传人像或照片。",
+        "two": "选择头像预设。",
+        "three": "下载方形头像。"
+      }
+    }
+  },
+  "info": {
+    "resize": {
+      "title": "免费在线调整图片大小",
+      "body": "设置宽度或高度，保持宽高比，并下载适用于网站、表单、头像和电子邮件的较小图片。"
+    },
+    "webp": {
+      "title": "将图片转换为 WebP",
+      "body": "WebP 是快速页面的实用默认格式。当服务器支持时，你也可以导出 JPEG、PNG、AVIF 或 HEIC。"
+    },
+    "free": {
+      "title": "无需账号",
+      "body": "该工具可免费使用。收入可以来自 AdSense 广告位，因此用户无需注册即可转换图片。"
+    }
+  },
+  "ads": {
+    "advertisement": "广告",
+    "space": "AdSense 广告位"
+  }
+}

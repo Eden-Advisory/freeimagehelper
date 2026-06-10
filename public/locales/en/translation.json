@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "title": "Free Image Helper - Resize, Convert, Compress Images",
+    "description": "Free Image Helper resizes, converts, and compresses images online with no account needed. Convert images to WebP, JPG, PNG, AVIF, or HEIC.",
+    "ogDescription": "A free image resize, convert, and compress tool. No account needed.",
+    "twitterDescription": "Resize images, convert to WebP, JPEG, PNG, AVIF, or HEIC, and download the result without signing up."
+  },
+  "app": {
+    "name": "Free Image Helper",
+    "tagline": "Free image resize, convert, and compress tool",
+    "description": "Resize images, convert to WebP, compress JPEG or PNG, and make square profile photos in one free tool. No account needed."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "zh": "Chinese",
+    "hi": "Hindi",
+    "ko": "Korean",
+    "ja": "Japanese"
+  },
+  "badges": {
+    "noSignUp": "No sign up",
+    "noPaywall": "No paywall",
+    "noStoredFiles": "No stored files"
+  },
+  "source": {
+    "empty": "Choose an image to start.",
+    "summary": "{{name}} ({{size}})"
+  },
+  "errors": {
+    "chooseImage": "Choose an image before converting.",
+    "convertFailed": "The image could not be converted.",
+    "unsupportedFormat": "This image or output format is not supported on this server. Try WebP, JPEG, or PNG.",
+    "tooLargeToProcess": "This image is too large to process here. Try a smaller image or resize before uploading.",
+    "unreadableImage": "This does not look like a readable image file.",
+    "processingFailed": "The image could not be processed. Try a different file or simpler settings.",
+    "uploadOneImage": "Upload one image file.",
+    "uploadImageFormat": "Upload a JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP, or TIFF image.",
+    "maxSize": "Images must be 25 MB or smaller."
+  },
+  "form": {
+    "convertTitle": "Convert an image",
+    "imageFile": "Image file",
+    "dropPrompt": "Drop an image here or choose a file",
+    "dropHint": "JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP, or TIFF.",
+    "removeImage": "Remove image",
+    "fastPresets": "Fast presets",
+    "format": "Format",
+    "width": "Width",
+    "height": "Height",
+    "auto": "Auto",
+    "quality": "Quality",
+    "advancedSettings": "Advanced settings",
+    "resizeFit": "Resize fit",
+    "withoutEnlargement": "Do not enlarge small images",
+    "rotate90": "Rotate 90",
+    "flipVertical": "Flip vertical",
+    "flipHorizontal": "Flip horizontal",
+    "brightness": "Brightness",
+    "saturation": "Saturation",
+    "formatExtras": "Format extras",
+    "losslessWebp": "Lossless WebP",
+    "progressiveJpeg": "Progressive JPEG",
+    "palettePng": "Palette PNG",
+    "pngDither": "PNG dither",
+    "pngCompression": "PNG compression",
+    "pngColors": "PNG colors"
+  },
+  "presets": {
+    "web": "Web image",
+    "avatar": "Square avatar",
+    "original": "Same size",
+    "png": "Small PNG"
+  },
+  "formats": {
+    "webp": "WebP",
+    "jpeg": "JPEG",
+    "png": "PNG",
+    "avif": "AVIF",
+    "heic": "HEIC"
+  },
+  "fit": {
+    "inside": "Fit inside",
+    "fill": "Fill exact size"
+  },
+  "actions": {
+    "processing": "Processing image",
+    "createImage": "Create {{format}} image",
+    "downloadImage": "Download image"
+  },
+  "preview": {
+    "title": "Preview and download",
+    "original": "Original",
+    "result": "Result",
+    "uploadEmpty": "Your upload preview appears here.",
+    "resultEmpty": "Your converted image appears here.",
+    "originalAlt": "Original image preview",
+    "resultAlt": "Converted image preview",
+    "waitingDownload": "The converted file will be ready for download as soon as Bun finishes the image pipeline."
+  },
+  "metrics": {
+    "output": "Output",
+    "fileSize": "File size",
+    "newSize": "New size",
+    "original": "Original"
+  },
+  "searchTasks": {
+    "title": "Popular image searches",
+    "resize": "Resize image online free without creating an account.",
+    "webp": "Convert image to WebP for a smaller website file.",
+    "compress": "Compress JPEG or PNG while keeping it clear.",
+    "avatar": "Make a square profile photo from one upload."
+  },
+  "searchIntentIndex": {
+    "title": "Popular free image tools"
+  },
+  "searchIntentDetail": {
+    "eyebrow": "Free image tool"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "free": {
+        "question": "Is Free Image Helper free?",
+        "answer": "Yes. The tool is free to use and does not require an account."
+      },
+      "storage": {
+        "question": "Are uploaded images stored?",
+        "answer": "No. Images are processed in memory by the Bun image service and are not stored by the app."
+      },
+      "formats": {
+        "question": "Which image formats can I create?",
+        "answer": "You can export WebP, JPEG, PNG, AVIF, or HEIC when the running server supports the selected format."
+      },
+      "uploadSize": {
+        "question": "What upload size is supported?",
+        "answer": "The app accepts one image at a time up to 25 MB."
+      }
+    }
+  },
+  "workflow": {
+    "title": "Fast image workflow",
+    "steps": {
+      "upload": "Upload one image with drag and drop or the file picker.",
+      "choose": "Choose a format, size, quality, and optional crop or rotation settings.",
+      "download": "Download the converted image after the in-memory pipeline finishes."
+    }
+  },
+  "intentPages": {
+    "resize-image-online-free": {
+      "phrase": "resize image online free",
+      "title": "Resize Image Online Free",
+      "summary": "Use the free image resizer to change width or height, keep the aspect ratio, and avoid enlarging small originals.",
+      "steps": {
+        "one": "Upload one image.",
+        "two": "Set a width, height, or square crop preset.",
+        "three": "Download the resized image."
+      }
+    },
+    "compress-image-online": {
+      "phrase": "compress image online",
+      "title": "Compress Image Online Free",
+      "summary": "Choose quality, PNG palette settings, or WebP export to make smaller image files for websites, forms, and email.",
+      "steps": {
+        "one": "Upload an image up to 25 MB.",
+        "two": "Choose WebP, JPEG, PNG, AVIF, or HEIC output.",
+        "three": "Adjust quality and download the compressed file."
+      }
+    },
+    "convert-image-to-webp": {
+      "phrase": "convert image to WebP",
+      "title": "Convert Image to WebP Free",
+      "summary": "WebP is a practical default for smaller website images, product photos, profile pictures, and content uploads.",
+      "steps": {
+        "one": "Upload your source image.",
+        "two": "Keep WebP selected or choose lossless WebP.",
+        "three": "Download the converted WebP image."
+      }
+    },
+    "image-converter-online-free": {
+      "phrase": "image converter online free",
+      "title": "Image Converter Online Free",
+      "summary": "Convert one upload into a web-ready image format while keeping resize, crop, rotate, brightness, and saturation controls in the same flow.",
+      "steps": {
+        "one": "Upload one image.",
+        "two": "Pick the output format.",
+        "three": "Apply optional resize or quality settings and download."
+      }
+    },
+    "heic-to-jpg": {
+      "phrase": "HEIC to JPG",
+      "title": "HEIC to JPG Converter Free",
+      "summary": "Turn HEIC photos into broadly compatible JPG files for forms, websites, email attachments, and profile uploads.",
+      "steps": {
+        "one": "Upload a HEIC image.",
+        "two": "Choose JPEG output.",
+        "three": "Download the JPG file."
+      }
+    },
+    "jpg-to-png": {
+      "phrase": "JPG to PNG",
+      "title": "JPG to PNG Converter Free",
+      "summary": "Create PNG files from JPG uploads when you need PNG output for design tools, forms, or image editing workflows.",
+      "steps": {
+        "one": "Upload a JPG or JPEG file.",
+        "two": "Choose PNG output.",
+        "three": "Download the PNG image."
+      }
+    },
+    "png-to-jpg": {
+      "phrase": "PNG to JPG",
+      "title": "PNG to JPG Converter Free",
+      "summary": "Use JPEG output when a site or form needs a JPG file or when a smaller photo-style image is more useful than PNG.",
+      "steps": {
+        "one": "Upload a PNG file.",
+        "two": "Choose JPEG output and quality.",
+        "three": "Download the JPG image."
+      }
+    },
+    "make-square-profile-photo": {
+      "phrase": "make square profile photo",
+      "title": "Make a Square Profile Photo Free",
+      "summary": "Use the avatar preset to create a square profile image for social accounts, team directories, forms, and profiles.",
+      "steps": {
+        "one": "Upload a portrait or photo.",
+        "two": "Choose the avatar preset.",
+        "three": "Download the square profile photo."
+      }
+    }
+  },
+  "info": {
+    "resize": {
+      "title": "Resize Image Online Free",
+      "body": "Set a width or height, keep the aspect ratio, and download a smaller image for websites, forms, profile photos, and email."
+    },
+    "webp": {
+      "title": "Convert Image to WebP",
+      "body": "WebP is a useful default for fast pages. You can also export JPEG, PNG, AVIF, or HEIC when the server supports it."
+    },
+    "free": {
+      "title": "No Account Needed",
+      "body": "The tool is free to use. Revenue can come from AdSense placements, so people can convert images without signing up."
+    }
+  },
+  "ads": {
+    "advertisement": "Advertisement",
+    "space": "AdSense space"
+  }
+}

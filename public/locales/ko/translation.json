@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "title": "Free Image Helper - 온라인에서 이미지 크기 변경, 변환, 압축",
+    "description": "Free Image Helper는 계정 없이 온라인에서 이미지 크기를 변경하고 변환하며 압축합니다. 이미지를 WebP, JPEG, PNG, AVIF 또는 HEIC로 변환하세요.",
+    "ogDescription": "이미지 크기 변경, 변환, 압축을 위한 완전 무료 도구입니다. 계정이 필요 없습니다.",
+    "twitterDescription": "이미지 크기를 변경하고 WebP, JPEG, PNG, AVIF 또는 HEIC로 변환한 뒤 가입 없이 결과를 다운로드하세요."
+  },
+  "app": {
+    "name": "Free Image Helper",
+    "tagline": "완전 무료 이미지 도구입니다. 계정이 필요 없습니다.",
+    "description": "이미지 크기를 변경하고 WebP, JPEG, PNG, AVIF 또는 HEIC로 변환하며 Bun의 네이티브 이미지 유틸리티로 파일을 압축하세요. 업로드하고 간단한 설정을 선택한 뒤 결과를 다운로드하면 됩니다."
+  },
+  "language": {
+    "label": "언어"
+  },
+  "languages": {
+    "en": "영어",
+    "es": "스페인어",
+    "fr": "프랑스어",
+    "de": "독일어",
+    "zh": "중국어",
+    "hi": "힌디어",
+    "ko": "한국어",
+    "ja": "일본어"
+  },
+  "badges": {
+    "noSignUp": "가입 없음",
+    "noPaywall": "유료 장벽 없음",
+    "noStoredFiles": "파일 저장 없음"
+  },
+  "source": {
+    "empty": "시작하려면 이미지를 선택하세요.",
+    "summary": "{{name}} ({{size}})"
+  },
+  "errors": {
+    "chooseImage": "변환하기 전에 이미지를 선택하세요.",
+    "convertFailed": "이미지를 변환할 수 없습니다.",
+    "unsupportedFormat": "이 이미지 또는 출력 형식은 이 서버에서 지원되지 않습니다. WebP, JPEG 또는 PNG를 시도하세요.",
+    "tooLargeToProcess": "이 이미지는 여기서 처리하기에 너무 큽니다. 더 작은 이미지를 사용하거나 업로드 전에 크기를 조정하세요.",
+    "unreadableImage": "읽을 수 있는 이미지 파일로 보이지 않습니다.",
+    "processingFailed": "이미지를 처리할 수 없습니다. 다른 파일이나 더 간단한 설정을 시도하세요.",
+    "uploadOneImage": "이미지 파일 하나를 업로드하세요.",
+    "uploadImageFormat": "JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP 또는 TIFF 이미지를 업로드하세요.",
+    "maxSize": "이미지는 25 MB 이하여야 합니다."
+  },
+  "form": {
+    "convertTitle": "이미지 변환",
+    "imageFile": "이미지 파일",
+    "dropPrompt": "여기에 이미지를 놓거나 파일을 선택하세요",
+    "dropHint": "JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP 또는 TIFF.",
+    "removeImage": "이미지 제거",
+    "fastPresets": "빠른 프리셋",
+    "format": "형식",
+    "width": "너비",
+    "height": "높이",
+    "auto": "자동",
+    "quality": "품질",
+    "advancedSettings": "고급 설정",
+    "resizeFit": "크기 맞춤",
+    "withoutEnlargement": "작은 이미지를 확대하지 않기",
+    "rotate90": "90도 회전",
+    "flipVertical": "세로 뒤집기",
+    "flipHorizontal": "가로 뒤집기",
+    "brightness": "밝기",
+    "saturation": "채도",
+    "formatExtras": "형식 옵션",
+    "losslessWebp": "무손실 WebP",
+    "progressiveJpeg": "프로그레시브 JPEG",
+    "palettePng": "팔레트 PNG",
+    "pngDither": "PNG 디더링",
+    "pngCompression": "PNG 압축",
+    "pngColors": "PNG 색상"
+  },
+  "presets": {
+    "web": "웹 이미지",
+    "avatar": "정사각형 아바타",
+    "original": "같은 크기",
+    "png": "작은 PNG"
+  },
+  "formats": {
+    "webp": "WebP",
+    "jpeg": "JPEG",
+    "png": "PNG",
+    "avif": "AVIF",
+    "heic": "HEIC"
+  },
+  "fit": {
+    "inside": "안쪽에 맞춤",
+    "fill": "정확한 크기 채우기"
+  },
+  "actions": {
+    "processing": "이미지 처리 중",
+    "createImage": "{{format}} 이미지 만들기",
+    "downloadImage": "이미지 다운로드"
+  },
+  "preview": {
+    "title": "미리보기 및 다운로드",
+    "original": "원본",
+    "result": "결과",
+    "uploadEmpty": "업로드한 이미지 미리보기가 여기에 표시됩니다.",
+    "resultEmpty": "변환된 이미지가 여기에 표시됩니다.",
+    "originalAlt": "원본 이미지 미리보기",
+    "resultAlt": "변환된 이미지 미리보기",
+    "waitingDownload": "Bun이 이미지 파이프라인을 완료하면 변환된 파일을 다운로드할 수 있습니다."
+  },
+  "metrics": {
+    "output": "출력",
+    "fileSize": "파일 크기",
+    "newSize": "새 크기",
+    "original": "원본"
+  },
+  "searchTasks": {
+    "title": "사람들이 찾는 무료 이미지 작업",
+    "resize": "계정을 만들지 않고 온라인에서 무료로 이미지 크기 변경.",
+    "webp": "더 작은 웹사이트 파일을 위해 이미지를 WebP로 변환.",
+    "compress": "선명도를 유지하면서 JPEG 또는 PNG 압축.",
+    "avatar": "한 번의 업로드로 정사각형 프로필 사진 만들기."
+  },
+  "searchIntentIndex": {
+    "title": "인기 무료 이미지 도구"
+  },
+  "searchIntentDetail": {
+    "eyebrow": "무료 이미지 도구"
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": {
+      "free": {
+        "question": "Free Image Helper는 무료인가요?",
+        "answer": "예. 이 도구는 무료로 사용할 수 있으며 계정이 필요 없습니다."
+      },
+      "storage": {
+        "question": "업로드한 이미지는 저장되나요?",
+        "answer": "아니요. 이미지는 Bun 이미지 서비스에서 메모리로 처리되며 앱에 저장되지 않습니다."
+      },
+      "formats": {
+        "question": "어떤 이미지 형식을 만들 수 있나요?",
+        "answer": "실행 중인 서버가 선택한 형식을 지원하면 WebP, JPEG, PNG, AVIF 또는 HEIC로 내보낼 수 있습니다."
+      },
+      "uploadSize": {
+        "question": "지원되는 업로드 크기는 얼마인가요?",
+        "answer": "앱은 한 번에 최대 25 MB 이미지 하나를 받습니다."
+      }
+    }
+  },
+  "workflow": {
+    "title": "빠른 이미지 작업 흐름",
+    "steps": {
+      "upload": "드래그 앤 드롭 또는 파일 선택기로 이미지 하나를 업로드하세요.",
+      "choose": "형식, 크기, 품질, 선택적 자르기 또는 회전 설정을 선택하세요.",
+      "download": "메모리 처리 파이프라인이 끝난 뒤 변환된 이미지를 다운로드하세요."
+    }
+  },
+  "intentPages": {
+    "resize-image-online-free": {
+      "phrase": "온라인에서 무료로 이미지 크기 변경",
+      "title": "온라인에서 무료로 이미지 크기 변경",
+      "summary": "무료 이미지 리사이저로 너비나 높이를 바꾸고 비율을 유지하며 작은 원본을 확대하지 않도록 하세요.",
+      "steps": {
+        "one": "이미지 하나를 업로드하세요.",
+        "two": "너비, 높이 또는 정사각형 자르기 프리셋을 설정하세요.",
+        "three": "크기가 변경된 이미지를 다운로드하세요."
+      }
+    },
+    "compress-image-online": {
+      "phrase": "온라인 이미지 압축",
+      "title": "온라인에서 무료로 이미지 압축",
+      "summary": "웹사이트, 양식, 이메일에 쓸 더 작은 이미지 파일을 만들기 위해 품질, PNG 팔레트 설정 또는 WebP 내보내기를 선택하세요.",
+      "steps": {
+        "one": "최대 25 MB 이미지를 업로드하세요.",
+        "two": "WebP, JPEG, PNG, AVIF 또는 HEIC 출력을 선택하세요.",
+        "three": "품질을 조정하고 압축된 파일을 다운로드하세요."
+      }
+    },
+    "convert-image-to-webp": {
+      "phrase": "이미지를 WebP로 변환",
+      "title": "이미지를 무료로 WebP로 변환",
+      "summary": "WebP는 더 작은 웹사이트 이미지, 제품 사진, 프로필 사진, 콘텐츠 업로드에 실용적인 기본 형식입니다.",
+      "steps": {
+        "one": "원본 이미지를 업로드하세요.",
+        "two": "WebP를 유지하거나 무손실 WebP를 선택하세요.",
+        "three": "변환된 WebP 이미지를 다운로드하세요."
+      }
+    },
+    "image-converter-online-free": {
+      "phrase": "온라인 무료 이미지 변환기",
+      "title": "온라인 무료 이미지 변환기",
+      "summary": "한 번의 업로드를 웹에 적합한 이미지 형식으로 변환하면서 크기 조정, 자르기, 회전, 밝기, 채도 컨트롤을 같은 흐름에서 사용하세요.",
+      "steps": {
+        "one": "이미지 하나를 업로드하세요.",
+        "two": "출력 형식을 선택하세요.",
+        "three": "선택적 크기 또는 품질 설정을 적용하고 다운로드하세요."
+      }
+    },
+    "heic-to-jpg": {
+      "phrase": "HEIC에서 JPG",
+      "title": "무료 HEIC에서 JPG 변환기",
+      "summary": "HEIC 사진을 양식, 웹사이트, 이메일 첨부, 프로필 업로드에 널리 호환되는 JPG 파일로 바꾸세요.",
+      "steps": {
+        "one": "HEIC 이미지를 업로드하세요.",
+        "two": "JPEG 출력을 선택하세요.",
+        "three": "JPG 파일을 다운로드하세요."
+      }
+    },
+    "jpg-to-png": {
+      "phrase": "JPG에서 PNG",
+      "title": "무료 JPG에서 PNG 변환기",
+      "summary": "디자인 도구, 양식 또는 이미지 편집 작업에 PNG 출력이 필요할 때 JPG 업로드에서 PNG 파일을 만드세요.",
+      "steps": {
+        "one": "JPG 또는 JPEG 파일을 업로드하세요.",
+        "two": "PNG 출력을 선택하세요.",
+        "three": "PNG 이미지를 다운로드하세요."
+      }
+    },
+    "png-to-jpg": {
+      "phrase": "PNG에서 JPG",
+      "title": "무료 PNG에서 JPG 변환기",
+      "summary": "사이트나 양식에 JPG 파일이 필요하거나 더 작은 사진형 이미지가 PNG보다 유용할 때 JPEG 출력을 사용하세요.",
+      "steps": {
+        "one": "PNG 파일을 업로드하세요.",
+        "two": "JPEG 출력과 품질을 선택하세요.",
+        "three": "JPG 이미지를 다운로드하세요."
+      }
+    },
+    "make-square-profile-photo": {
+      "phrase": "정사각형 프로필 사진 만들기",
+      "title": "정사각형 프로필 사진 무료 만들기",
+      "summary": "아바타 프리셋으로 소셜 계정, 팀 디렉터리, 양식, 프로필에 쓸 정사각형 프로필 이미지를 만드세요.",
+      "steps": {
+        "one": "인물 사진이나 사진을 업로드하세요.",
+        "two": "아바타 프리셋을 선택하세요.",
+        "three": "정사각형 프로필 사진을 다운로드하세요."
+      }
+    }
+  },
+  "info": {
+    "resize": {
+      "title": "온라인에서 무료로 이미지 크기 변경",
+      "body": "너비나 높이를 설정하고 비율을 유지한 뒤 웹사이트, 양식, 프로필 사진, 이메일에 쓸 더 작은 이미지를 다운로드하세요."
+    },
+    "webp": {
+      "title": "이미지를 WebP로 변환",
+      "body": "WebP는 빠른 페이지에 유용한 기본 형식입니다. 서버가 지원하면 JPEG, PNG, AVIF 또는 HEIC로도 내보낼 수 있습니다."
+    },
+    "free": {
+      "title": "계정 필요 없음",
+      "body": "이 도구는 무료로 사용할 수 있습니다. 수익은 AdSense 배치에서 나올 수 있어 사용자는 가입 없이 이미지를 변환할 수 있습니다."
+    }
+  },
+  "ads": {
+    "advertisement": "광고",
+    "space": "AdSense 공간"
+  }
+}
