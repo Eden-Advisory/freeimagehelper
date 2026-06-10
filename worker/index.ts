@@ -1,5 +1,6 @@
 import { getAdsTxt } from "../src/adsense";
 import { getLlmsTxt, getRobotsTxt, getSitemapXml, normalizeSiteUrl } from "../src/seo";
+import { transformImageWithCloudflare } from "./image-transform";
 
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 const MAX_PROXY_BODY_BYTES = MAX_UPLOAD_BYTES + 1024 * 1024;
@@ -11,12 +12,14 @@ const SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
 } as const;
 
-type RuntimeEnv = Omit<Env, "ADSENSE_CLIENT" | "ASSETS"> & {
+type RuntimeEnv = Omit<Env, "ADSENSE_CLIENT" | "ASSETS" | "IMAGES"> & {
   ADSENSE_CLIENT?: string;
+  ADSENSE_CONTENT_SLOT?: string;
   ADSENSE_INLINE_SLOT?: string;
   ADSENSE_PUBLISHER_ID?: string;
   ADSENSE_SIDEBAR_SLOT?: string;
   ASSETS?: Pick<Env["ASSETS"], "fetch">;
+  IMAGES?: ImagesBinding;
 };
 
 function applySecurityHeaders(response: Response) {
@@ -59,25 +62,6 @@ function parseContentLength(request: Request) {
 
   const length = Number(rawLength);
   return Number.isFinite(length) && length >= 0 ? length : undefined;
-}
-
-function getApiOrigin(origin: string) {
-  try {
-    const targetUrl = new URL(origin);
-    if (targetUrl.protocol !== "https:") return undefined;
-    return targetUrl;
-  } catch {
-    return undefined;
-  }
-}
-
-function withApiOrigin(request: Request, origin: string) {
-  const sourceUrl = new URL(request.url);
-  const targetUrl = new URL(origin);
-  targetUrl.pathname = sourceUrl.pathname;
-  targetUrl.search = sourceUrl.search;
-
-  return new Request(targetUrl, request);
 }
 
 export default {
@@ -149,6 +133,7 @@ export default {
         {
           adsenseClient: env.ADSENSE_CLIENT ?? "",
           adSlots: {
+            content: env.ADSENSE_CONTENT_SLOT ?? "",
             inline: env.ADSENSE_INLINE_SLOT ?? "",
             sidebar: env.ADSENSE_SIDEBAR_SLOT ?? "",
           },
@@ -172,25 +157,13 @@ export default {
         return jsonResponse({ error: "Images must be 25 MB or smaller." }, { status: 413 });
       }
 
-      if (!env.BUN_IMAGE_ORIGIN) {
-        return jsonResponse(
-          { error: "BUN_IMAGE_ORIGIN is required so the Worker can proxy image transforms to Bun." },
-          { status: 503 },
-        );
-      }
-
-      const apiOrigin = getApiOrigin(env.BUN_IMAGE_ORIGIN);
-      if (!apiOrigin) {
-        return jsonResponse({ error: "BUN_IMAGE_ORIGIN must be a valid https origin." }, { status: 503 });
-      }
-
       try {
-        return applySecurityHeaders(await fetch(withApiOrigin(request, apiOrigin.toString())));
+        return applySecurityHeaders(await transformImageWithCloudflare(request, env));
       } catch (error) {
         console.error(
           JSON.stringify({
             error: error instanceof Error ? error.message : String(error),
-            message: "image origin request failed",
+            message: "image transform request failed",
             path: url.pathname,
           }),
         );

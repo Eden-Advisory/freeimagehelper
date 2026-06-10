@@ -19,10 +19,14 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/api/*", "/robots.txt", "/sitemap.xml", "/llms.txt", "/ads.txt"]
 
 [vars]
-# Set this to the deployed Bun service that runs src/index.ts.
-BUN_IMAGE_ORIGIN = "https://images.freeimagehelper.com"
 SITE_URL = "https://freeimagehelper.com"
 ADSENSE_CLIENT = "ca-pub-6440987261272254"
+ADSENSE_INLINE_SLOT = "5732742788"
+ADSENSE_SIDEBAR_SLOT = "5732742788"
+# ADSENSE_CONTENT_SLOT = "create-a-separate-content-unit-before-enabling"
+
+[images]
+binding = "IMAGES"
 
 [observability]
 enabled = true

@@ -7,6 +7,7 @@ import {
   getSitemapXml,
   getStructuredData,
   normalizeSiteUrl,
+  searchIntentPages,
 } from "./seo";
 
 test("normalizes the canonical product domain", () => {
@@ -17,22 +18,33 @@ test("normalizes the canonical product domain", () => {
 
 test("generates crawler discovery files", () => {
   const siteUrl = "https://freeimagehelper.com";
+  const sitemap = getSitemapXml(siteUrl);
+  const llms = getLlmsTxt(siteUrl);
 
   expect(getRobotsTxt(siteUrl)).toContain("Sitemap: https://freeimagehelper.com/sitemap.xml");
   expect(getRobotsTxt(siteUrl)).toContain("Disallow: /api/");
-  expect(getSitemapXml(siteUrl)).toContain("<loc>https://freeimagehelper.com/</loc>");
-  expect(getSitemapXml(siteUrl)).toContain("<loc>https://freeimagehelper.com/convert-image-to-webp/</loc>");
-  expect(getLlmsTxt(siteUrl)).toContain("no account needed");
-  expect(getLlmsTxt(siteUrl)).toContain("Bun.Image");
-  expect(getLlmsTxt(siteUrl)).toContain("HEIC to JPG");
+  expect(sitemap).toContain("<loc>https://freeimagehelper.com/</loc>");
+  expect(llms).toContain("no account needed");
+  expect(llms).toContain("Bun.Image");
+
+  for (const page of searchIntentPages) {
+    expect(sitemap).toContain(`<loc>https://freeimagehelper.com${page.path}</loc>`);
+    expect(llms).toContain(`${page.phrase}: https://freeimagehelper.com${page.path}`);
+  }
 });
 
-test("generates page metadata for search-intent URLs", () => {
-  const metadata = getPageMetadata("https://freeimagehelper.com", "/heic-to-jpg");
+test("generates page metadata for every search-intent URL", () => {
+  for (const page of searchIntentPages) {
+    const metadata = getPageMetadata("https://freeimagehelper.com", page.path.replace(/\/$/, ""));
 
-  expect(metadata.canonical).toBe("https://freeimagehelper.com/heic-to-jpg/");
-  expect(metadata.title).toContain("HEIC to JPG");
-  expect(metadata.keywords).toContain("iphone photo to jpg");
+    expect(metadata.canonical).toBe(`https://freeimagehelper.com${page.path}`);
+    expect(metadata.title).toBe(page.title);
+    expect(metadata.description).toBe(page.description);
+    expect(metadata.keywords).toContain(page.phrase);
+    for (const keyword of page.keywords) {
+      expect(metadata.keywords).toContain(keyword);
+    }
+  }
 });
 
 test("generates valid structured data graph", () => {
@@ -41,4 +53,19 @@ test("generates valid structured data graph", () => {
   expect(structuredData["@context"]).toBe("https://schema.org");
   expect(structuredData["@graph"].some((node: { "@type": string }) => node["@type"] === "SoftwareApplication")).toBe(true);
   expect(structuredData["@graph"].some((node: { "@type": string }) => node["@type"] === "FAQPage")).toBe(true);
+});
+
+test("generates route-specific structured data for every search-intent URL", () => {
+  for (const page of searchIntentPages) {
+    const structuredData = JSON.parse(getStructuredData("https://freeimagehelper.com", page.path));
+    const graph = structuredData["@graph"] as Array<{ "@type": string; name?: string; url?: string }>;
+
+    expect(graph.some(node => node["@type"] === "WebPage" && node.url === `https://freeimagehelper.com${page.path}`)).toBe(
+      true,
+    );
+    expect(graph.some(node => node["@type"] === "BreadcrumbList")).toBe(true);
+    expect(graph.some(node => node["@type"] === "HowTo" && node.name === page.title.replace(" | Free Image Helper", ""))).toBe(
+      true,
+    );
+  }
 });

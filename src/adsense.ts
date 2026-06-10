@@ -1,4 +1,6 @@
 const adsenseAuthorityId = "f08c47fec0942fa0";
+export const productionAdsenseClient = "ca-pub-6440987261272254";
+export const productionDisplayAdSlot = "5732742788";
 
 function normalizePublisherId(value?: string) {
   const candidate = value?.trim();

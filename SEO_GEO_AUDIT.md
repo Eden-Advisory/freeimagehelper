@@ -29,6 +29,10 @@ References used:
    - Before: all app routes depended on the same root HTML shell.
    - Now: `bun run build` generates static `index.html` files for each search-intent route with route-specific title, description, canonical URL, Open Graph URL, robots directive, and JSON-LD.
 
+6. Standalone Bun production serving did not use generated route HTML.
+   - Before: `bun run start` served the source app shell for all unmatched routes, so direct Bun production hosting would not expose route-specific canonical metadata.
+   - Now: production mode serves generated `dist/` assets and search-intent HTML while development mode keeps Bun's HTML import/HMR path.
+
 ## Search Terms Added
 
 - resize image online free
@@ -46,12 +50,16 @@ References used:
 
 ## Verification
 
-- `bun test`: 16 passing tests.
+- `bun test`: 18 passing tests with exhaustive search-intent coverage.
+- `bun run typecheck`: app and Worker TypeScript checks pass.
 - `bun run build`: generated all eight intent pages under `dist/`.
+- `bun run cf:check`: build, tests, typecheck, Wrangler type check, and Worker dry-run deploy pass.
 - Live local server checks:
   - `/robots.txt` allows crawler surfaces and disallows `/api/`.
   - `/sitemap.xml` lists all intent URLs.
   - `/llms.txt` exposes canonical URLs, search terms, facts, and FAQ content.
+  - Production-mode `/heic-to-jpg/` returns route-specific title, canonical URL, Open Graph URL, keywords, and JSON-LD.
+  - Production-mode static chunks return cacheable `200 OK` responses for `HEAD`.
 
 ## Remaining Uncertainty
 

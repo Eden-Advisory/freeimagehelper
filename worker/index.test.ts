@@ -1,10 +1,42 @@
 import { expect, test } from "bun:test";
+import { searchIntentPages } from "../src/seo";
 import worker from "./index";
 
 const baseEnv = {
-  BUN_IMAGE_ORIGIN: "https://images.freeimagehelper.com",
   SITE_URL: "https://freeimagehelper.com",
 };
+const onePixelPng = Uint8Array.fromBase64(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=",
+);
+
+function createImagesBinding(calls: unknown[] = []) {
+  const transformer = {
+    draw: () => transformer,
+    output: async (options: ImageOutputOptions) => {
+      calls.push({ output: options });
+      return {
+        contentType: () => options.format,
+        image: () => new Blob(["converted"]).stream(),
+        response: () => new Response("converted", { headers: { "Content-Type": options.format } }),
+      };
+    },
+    transform: (transform: ImageTransform) => {
+      calls.push({ transform });
+      return transformer;
+    },
+  };
+
+  return {
+    hosted: {},
+    info: async () => ({
+      fileSize: onePixelPng.byteLength,
+      format: "image/png",
+      height: 1,
+      width: 1,
+    }),
+    input: () => transformer,
+  } as unknown as ImagesBinding;
+}
 
 test("Worker serves robots and sitemap before asset fallback", async () => {
   const assets = {
@@ -25,7 +57,9 @@ test("Worker serves robots and sitemap before asset fallback", async () => {
   expect(await robots.text()).toContain("Sitemap: https://freeimagehelper.com/sitemap.xml");
   expect(sitemap.headers.get("content-type")).toBe("application/xml; charset=utf-8");
   expect(sitemapText).toContain("<loc>https://freeimagehelper.com/</loc>");
-  expect(sitemapText).toContain("<loc>https://freeimagehelper.com/heic-to-jpg/</loc>");
+  for (const page of searchIntentPages) {
+    expect(sitemapText).toContain(`<loc>https://freeimagehelper.com${page.path}</loc>`);
+  }
 });
 
 test("Worker serves llms.txt and ads.txt", async () => {
@@ -52,6 +86,7 @@ test("Worker serves site config without the Bun image origin", async () => {
   const response = await worker.fetch(new Request("https://freeimagehelper.com/api/site-config"), {
     ...baseEnv,
     ADSENSE_CLIENT: "ca-pub-1234567890123456",
+    ADSENSE_CONTENT_SLOT: "789",
     ADSENSE_INLINE_SLOT: "123",
     ADSENSE_SIDEBAR_SLOT: "456",
   });
@@ -62,6 +97,7 @@ test("Worker serves site config without the Bun image origin", async () => {
   expect(data).toEqual({
     adsenseClient: "ca-pub-1234567890123456",
     adSlots: {
+      content: "789",
       inline: "123",
       sidebar: "456",
     },
@@ -76,7 +112,7 @@ test("Worker redirects www to apex", async () => {
   expect(response.headers.get("location")).toBe("https://freeimagehelper.com/tools?x=1");
 });
 
-test("Worker rejects unsupported or oversized API requests before proxying", async () => {
+test("Worker rejects unsupported or oversized API requests before transforming", async () => {
   const wrongMethod = await worker.fetch(new Request("https://freeimagehelper.com/api/transform"), baseEnv);
   const oversized = await worker.fetch(
     new Request("https://freeimagehelper.com/api/transform", {
@@ -93,4 +129,35 @@ test("Worker rejects unsupported or oversized API requests before proxying", asy
   expect(wrongMethod.status).toBe(405);
   expect(oversized.status).toBe(413);
   expect(unknown.status).toBe(404);
+});
+
+test("Worker transforms images with the Cloudflare Images binding", async () => {
+  const calls: unknown[] = [];
+  const form = new FormData();
+  form.set("image", new File([onePixelPng], "sample.png", { type: "image/png" }));
+  form.set("format", "webp");
+  form.set("width", "16");
+  form.set("height", "");
+  form.set("fit", "inside");
+  form.set("withoutEnlargement", "false");
+  form.set("quality", "80");
+
+  const response = await worker.fetch(
+    new Request("https://freeimagehelper.com/api/transform", {
+      body: form,
+      method: "POST",
+    }),
+    {
+      ...baseEnv,
+      IMAGES: createImagesBinding(calls),
+    },
+  );
+
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toBe("image/webp");
+  expect(response.headers.get("x-output-filename")).toBe("sample-free-image-helper.webp");
+  expect(response.headers.get("x-output-format")).toBe("webp");
+  expect(calls).toContainEqual({ transform: { fit: "contain", width: 16 } });
+  expect(calls).toContainEqual({ output: { format: "image/webp", quality: 80 } });
+  expect(await response.text()).toBe("converted");
 });

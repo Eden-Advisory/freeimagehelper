@@ -20,8 +20,9 @@ import "./index.css";
 import { defaultLanguage, supportedLanguages, type SupportedLanguage } from "./locales";
 import { searchIntentPages, type SearchIntentPage } from "./seo";
 
-type OutputFormat = "webp" | "jpeg" | "png" | "avif" | "heic";
+type OutputFormat = "webp" | "jpeg" | "png" | "avif";
 type FitMode = "inside" | "fill";
+type AdPlacement = "inline" | "sidebar" | "content";
 
 interface ImageOptions {
   format: OutputFormat;
@@ -57,10 +58,7 @@ interface OutputDetails {
 interface SiteConfig {
   adsenseClient: string;
   siteUrl: string;
-  adSlots: {
-    inline: string;
-    sidebar: string;
-  };
+  adSlots: Record<AdPlacement, string>;
 }
 
 declare global {
@@ -94,7 +92,6 @@ const formatLabels: Record<OutputFormat, string> = {
   jpeg: "JPEG",
   png: "PNG",
   avif: "AVIF",
-  heic: "HEIC",
 };
 
 const languageOptions: { value: SupportedLanguage; labelKey: string }[] = supportedLanguages.map(language => ({
@@ -119,6 +116,8 @@ const serverErrorKeys: Record<string, string> = {
   "Upload one image file.": "errors.uploadOneImage",
   "Upload a JPEG, PNG, WebP, HEIC, AVIF, GIF, BMP, or TIFF image.": "errors.uploadImageFormat",
   "Images must be 25 MB or smaller.": "errors.maxSize",
+  "Cloudflare Images is not configured for this Worker.": "errors.convertFailed",
+  "This Cloudflare deployment supports WebP, JPEG, PNG, and AVIF output.": "errors.unsupportedFormat",
 };
 
 function formatBytes(bytes: number) {
@@ -169,7 +168,7 @@ function canLoadAdsense(config: SiteConfig) {
 }
 
 function emptySiteConfig(): SiteConfig {
-  return { adsenseClient: "", siteUrl: "", adSlots: { inline: "", sidebar: "" } };
+  return { adsenseClient: "", siteUrl: "", adSlots: { content: "", inline: "", sidebar: "" } };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -182,6 +181,7 @@ function parseSiteConfig(value: unknown): SiteConfig {
   return {
     adsenseClient: typeof value.adsenseClient === "string" ? value.adsenseClient : "",
     adSlots: {
+      content: typeof value.adSlots.content === "string" ? value.adSlots.content : "",
       inline: typeof value.adSlots.inline === "string" ? value.adSlots.inline : "",
       sidebar: typeof value.adSlots.sidebar === "string" ? value.adSlots.sidebar : "",
     },
@@ -496,7 +496,6 @@ export function App() {
                             <SelectItem value="jpeg">{t("formats.jpeg")}</SelectItem>
                             <SelectItem value="png">{t("formats.png")}</SelectItem>
                             <SelectItem value="avif">{t("formats.avif")}</SelectItem>
-                            <SelectItem value="heic">{t("formats.heic")}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -799,6 +798,8 @@ export function App() {
 
         {activeIntentPage ? <SearchIntentDetail page={activeIntentPage} /> : <SearchIntentIndex />}
 
+        <AdSlot placement="content" className="mt-6" reserveSpace={false} />
+
         <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,0.75fr)_minmax(320px,0.5fr)]">
           <div className="rounded-md border bg-white p-5">
             <h2 className="text-lg font-semibold">{t("faq.title")}</h2>
@@ -908,9 +909,22 @@ function SearchIntentDetail({ page }: { page: SearchIntentPage }) {
   );
 }
 
-function AdSlot({ placement, className = "" }: { placement: "inline" | "sidebar"; className?: string }) {
+function AdSlot({
+  placement,
+  className = "",
+  reserveSpace = true,
+}: {
+  placement: AdPlacement;
+  className?: string;
+  reserveSpace?: boolean;
+}) {
   const { t } = useTranslation();
+  const adRef = useRef<HTMLModElement>(null);
   const [config, setConfig] = useState<SiteConfig | null>(null);
+  const slot = config?.adSlots[placement] ?? "";
+  const adsenseClient = config?.adsenseClient ?? "";
+  const loadsAdsense = config ? canLoadAdsense(config) : false;
+  const shouldRenderAd = Boolean(loadsAdsense && slot && adsenseClient);
 
   useEffect(() => {
     let active = true;
@@ -929,7 +943,10 @@ function AdSlot({ placement, className = "" }: { placement: "inline" | "sidebar"
   }, []);
 
   useEffect(() => {
-    if (!config || !canLoadAdsense(config)) return;
+    if (!shouldRenderAd) return;
+
+    const adElement = adRef.current;
+    if (!adElement || adElement.offsetParent === null) return;
 
     const existingScript = document.querySelector<HTMLScriptElement>("script[data-free-image-helper-adsense]");
     if (!existingScript) {
@@ -937,25 +954,22 @@ function AdSlot({ placement, className = "" }: { placement: "inline" | "sidebar"
       script.async = true;
       script.crossOrigin = "anonymous";
       script.dataset.freeImageHelperAdsense = "true";
-      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
-        config.adsenseClient,
-      )}`;
+      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`;
       document.head.appendChild(script);
     }
 
     window.adsbygoogle ??= [];
     window.adsbygoogle.push({});
-  }, [config]);
+  }, [adsenseClient, shouldRenderAd, slot]);
 
-  const slot = config?.adSlots[placement] ?? "";
-  const adsenseClient = config?.adsenseClient ?? "";
-  const loadsAdsense = config ? canLoadAdsense(config) : false;
+  if (!shouldRenderAd && !reserveSpace) return null;
 
   return (
     <div className={`rounded-md border bg-white p-3 ${className}`}>
       <p className="mb-2 text-xs font-medium text-slate-500">{t("ads.advertisement")}</p>
-      {loadsAdsense && slot && adsenseClient ? (
+      {shouldRenderAd ? (
         <ins
+          ref={adRef}
           className="adsbygoogle block min-h-64 w-full"
           data-ad-client={adsenseClient}
           data-ad-slot={slot}

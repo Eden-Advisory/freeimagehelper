@@ -69,6 +69,9 @@ async function getProductionAppShell(request: Request) {
     if (directAsset) return directAsset;
   }
 
+  const routeHtml = await fileResponse(`${url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`}index.html`);
+  if (routeHtml) return routeHtml;
+
   const intentPage = getSearchIntentPage(url.pathname);
   if (intentPage) {
     const intentHtml = await fileResponse(`${intentPage.path}index.html`);
@@ -117,6 +120,7 @@ const server = serve({
         return Response.json({
           adsenseClient: Bun.env.ADSENSE_CLIENT ?? "",
           adSlots: {
+            content: Bun.env.ADSENSE_CONTENT_SLOT ?? "",
             inline: Bun.env.ADSENSE_INLINE_SLOT ?? "",
             sidebar: Bun.env.ADSENSE_SIDEBAR_SLOT ?? "",
           },
@@ -236,6 +240,7 @@ const server = serve({
       ? {
           "/*": {
             GET: getProductionAppShell,
+            HEAD: getProductionAppShell,
           },
         }
       : {
