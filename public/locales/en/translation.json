@@ -131,7 +131,7 @@
       },
       "storage": {
         "question": "Are uploaded images stored?",
-        "answer": "No. Images are processed in memory by the Bun image service and are not stored by the app."
+        "answer": "No. Images are processed by the image service for the conversion response and are not intentionally stored by the app."
       },
       "formats": {
         "question": "Which image formats can I create?",
@@ -233,6 +233,16 @@
       }
     }
   },
+  "publisherIntro": {
+    "eyebrow": "Image editing guidance",
+    "title": "Resize, convert, and compress images with practical settings",
+    "body": "Free Image Helper is built for common image jobs: reducing file size for forms, preparing photos for websites, converting formats for compatibility, and making square profile images without creating an account.",
+    "checklist": {
+      "0": "One image is processed at a time so the settings stay clear and predictable.",
+      "1": "The tool does not require an account before resizing, converting, or compressing an image.",
+      "2": "Search-task pages describe the specific job they support, including resize, compression, WebP conversion, HEIC to JPG, and profile-photo workflows."
+    }
+  },
   "info": {
     "resize": {
       "title": "Resize Image Online Free",
@@ -245,6 +255,24 @@
     "free": {
       "title": "No Account Needed",
       "body": "The tool is free to use. Revenue can come from AdSense placements, so people can convert images without signing up."
+    }
+  },
+  "contentGuides": {
+    "title": "Practical image guidance",
+    "body": "Use these rules of thumb before choosing resize, format, and quality settings. They help keep images useful for real upload destinations instead of only chasing the smallest possible file.",
+    "items": {
+      "format-choice": {
+        "title": "Choose the output format by destination",
+        "body": "WebP is a strong default for website images because it usually keeps quality high at a smaller file size. JPEG is practical for photo uploads and forms, PNG is better for screenshots or transparent artwork, and AVIF can be useful when the destination supports newer formats."
+      },
+      "dimension-control": {
+        "title": "Resize for the place the image will be used",
+        "body": "A 1600 pixel wide export is enough for many full-width web layouts, while square profile photos often need exact dimensions such as 512 by 512. Keeping enlargement disabled prevents small originals from becoming soft or stretched."
+      },
+      "quality-balance": {
+        "title": "Balance quality, file size, and compatibility",
+        "body": "Lower quality settings can shrink photos quickly, but logos, text, and interface screenshots often need PNG or lossless WebP. The best result depends on whether the image is headed to a website, email, form upload, product listing, or profile."
+      }
     }
   },
   "ads": {

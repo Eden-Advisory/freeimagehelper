@@ -124,7 +124,7 @@
                 "name": "Are uploaded images stored?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Images are processed in memory by the Bun image service and are not stored by the app."
+                  "text": "No. Images are processed by the image service for the conversion response and are not intentionally stored by the app."
                 }
               },
               {
@@ -151,6 +151,45 @@
     <script type="module" src="./frontend.tsx" async></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- static-fallback:start -->
+      <main class="mx-auto grid max-w-5xl gap-6 px-4 py-8 text-slate-950">
+        <header class="rounded-md border bg-white p-5">
+          <p class="text-sm font-medium text-emerald-700">Free online image tool</p>
+          <h1 class="mt-1 text-3xl font-semibold leading-tight">Free Image Helper</h1>
+          <p class="mt-3 text-sm leading-6 text-slate-600">
+            Resize, convert, and compress images online with no account. Prepare photos for forms, websites, email,
+            product listings, and profile pictures.
+          </p>
+        </header>
+        <section class="rounded-md border bg-white p-5">
+          <h2 class="text-lg font-semibold">Practical image guidance</h2>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <article class="rounded-md bg-slate-50 p-4">
+              <h3 class="text-base font-semibold">Choose the output format by destination</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">
+                WebP is a strong default for website images, JPEG fits many photo uploads, PNG keeps screenshots and
+                transparent artwork cleaner, and AVIF helps when the destination supports newer formats.
+              </p>
+            </article>
+            <article class="rounded-md bg-slate-50 p-4">
+              <h3 class="text-base font-semibold">Resize for the place the image will be used</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">
+                A 1600 pixel wide export works for many web layouts, while profile photos often need square dimensions
+                such as 512 by 512.
+              </p>
+            </article>
+            <article class="rounded-md bg-slate-50 p-4">
+              <h3 class="text-base font-semibold">Balance quality, file size, and compatibility</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600">
+                Lower quality settings can shrink photos quickly, but logos, text, and interface screenshots often need
+                PNG or lossless WebP.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+      <!-- static-fallback:end -->
+    </div>
   </body>
 </html>

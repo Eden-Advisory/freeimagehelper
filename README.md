@@ -1,6 +1,6 @@
 # Free Image Helper
 
-A free, no-account image utility powered by `Bun.Image`.
+A free, no-account image utility powered by Bun locally and Cloudflare Images in the Worker deploy.
 
 The app is a single-page upload flow for people who search plain English tasks like:
 
@@ -47,7 +47,7 @@ PORT=8080 SITE_URL=https://freeimagehelper.com bun run start
 - Use PNG palette and dither options for smaller PNG files.
 - Download the converted image immediately.
 
-Files are processed in memory through `Bun.Image`; the app does not create user accounts or store uploads.
+Files are processed by the image service for the conversion response; the app does not create user accounts or intentionally store uploads.
 
 ## AdSense
 
@@ -61,10 +61,12 @@ ADSENSE_INLINE_SLOT=your-inline-slot-id
 ADSENSE_SIDEBAR_SLOT=your-sidebar-slot-id
 ```
 
-When `ADSENSE_CLIENT` is missing, the page keeps the primary ad space reserved and does not load the Google AdSense script. `ADSENSE_CONTENT_SLOT` enables an extra in-content placement; leave it unset until you create a separate unit for that position.
+The React page renders the page header and description before the first mobile ad slot, then places the mobile display unit near the top of the screen before the image tool and deeper guidance content. Desktop keeps the first display unit in the right rail. Use separate display ad units for `ADSENSE_INLINE_SLOT`, `ADSENSE_SIDEBAR_SLOT`, and `ADSENSE_CONTENT_SLOT` when possible so each placement can optimize independently.
+
+When `ADSENSE_CLIENT` is missing, the page does not load the Google AdSense script and does not keep permanent empty ad boxes on the page. `ADSENSE_CONTENT_SLOT` enables an extra in-content placement after informational content; leave it unset until you create a separate unit for that position.
 The `/ads.txt` route publishes a Google AdSense line only when `ADSENSE_CLIENT` or `ADSENSE_PUBLISHER_ID` contains a real publisher ID.
 
-`bun run build` also generates AMP-compatible static landing pages under `/amp/` and `/amp/<search-task>/`. Those pages use AMP ad markup with the public production client and display slot from `src/adsense.ts`, or `ADSENSE_CLIENT` / `ADSENSE_AMP_SLOT` when those are present at build time. The main React image tool remains non-AMP so it can keep the upload and conversion experience intact.
+`bun run build` also generates AMP-compatible static landing pages under `/amp/` and `/amp/<search-task>/`. Those pages include route-specific publisher content before the AMP ad, then use AMP ad markup with the public production client and display slot from `src/adsense.ts`, or `ADSENSE_CLIENT` / `ADSENSE_AMP_SLOT` when those are present at build time. The main React image tool remains non-AMP so it can keep the upload and conversion experience intact.
 
 ## Domain
 
@@ -96,6 +98,13 @@ The app also defines crawlable search-intent pages in `src/seo.ts`, and `bun run
 - `/jpg-to-png/`
 - `/png-to-jpg/`
 - `/make-square-profile-photo/`
+
+The build also writes trust and policy pages for publisher review and user navigation:
+
+- `/about/`
+- `/privacy/`
+- `/terms/`
+- `/contact/`
 
 The page copy intentionally uses direct search phrases such as "resize image online free", "convert image to WebP", "compress JPEG or PNG", "HEIC to JPG", "JPG to PNG", and "no account needed".
 

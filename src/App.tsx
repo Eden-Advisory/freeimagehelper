@@ -18,7 +18,14 @@ import { type DragEvent, type FormEvent, useEffect, useMemo, useRef, useState } 
 import { useTranslation } from "react-i18next";
 import "./index.css";
 import { defaultLanguage, supportedLanguages, type SupportedLanguage } from "./locales";
-import { searchIntentPages, type SearchIntentPage } from "./seo";
+import {
+  contentGuides,
+  publisherChecklist,
+  publisherPages,
+  searchIntentPages,
+  type PublisherPage,
+  type SearchIntentPage,
+} from "./seo";
 
 type OutputFormat = "webp" | "jpeg" | "png" | "avif";
 type FitMode = "inside" | "fill";
@@ -205,26 +212,30 @@ export function App() {
     ? (detectedLanguage as SupportedLanguage)
     : defaultLanguage;
   const activeIntentPage = searchIntentPages.find(page => page.path === normalizeAppPath(location.pathname));
+  const activePublisherPage = publisherPages.find(page => page.path === normalizeAppPath(location.pathname));
 
   useEffect(() => {
     document.documentElement.lang = activeLanguage;
-    document.title = t("meta.title");
+    const pageTitle = activePublisherPage?.title ?? activeIntentPage?.title ?? t("meta.title");
+    const pageDescription = activePublisherPage?.description ?? activeIntentPage?.description ?? t("meta.description");
+
+    document.title = pageTitle;
 
     const metaDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    metaDescription?.setAttribute("content", t("meta.description"));
+    metaDescription?.setAttribute("content", pageDescription);
 
     const openGraphTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
-    openGraphTitle?.setAttribute("content", t("app.name"));
+    openGraphTitle?.setAttribute("content", pageTitle);
 
     const openGraphDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
-    openGraphDescription?.setAttribute("content", t("meta.ogDescription"));
+    openGraphDescription?.setAttribute("content", pageDescription);
 
     const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
-    twitterTitle?.setAttribute("content", t("app.name"));
+    twitterTitle?.setAttribute("content", pageTitle);
 
     const twitterDescription = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
-    twitterDescription?.setAttribute("content", t("meta.twitterDescription"));
-  }, [activeLanguage, t]);
+    twitterDescription?.setAttribute("content", pageDescription);
+  }, [activeIntentPage, activeLanguage, activePublisherPage, t]);
 
   useEffect(() => {
     if (!file) {
@@ -382,6 +393,10 @@ export function App() {
     }
   };
 
+  if (activePublisherPage) {
+    return <PublisherPageView page={activePublisherPage} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-950">
       <header className="border-b bg-white">
@@ -424,7 +439,11 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <AdSlot placement="inline" className="mb-4 lg:hidden" />
+
+        <PublisherIntro page={activeIntentPage} />
+
+        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
           <section className="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.65fr)]">
             <Card className="rounded-md">
               <CardHeader>
@@ -779,8 +798,6 @@ export function App() {
           </aside>
         </div>
 
-        <AdSlot placement="inline" className="mt-4 lg:hidden" />
-
         <section className="mt-6 grid gap-4 md:grid-cols-3">
           <InfoBlock
             title={t("info.resize.title")}
@@ -797,6 +814,8 @@ export function App() {
         </section>
 
         {activeIntentPage ? <SearchIntentDetail page={activeIntentPage} /> : <SearchIntentIndex />}
+
+        <GuidanceSection />
 
         <AdSlot placement="content" className="mt-6" reserveSpace={false} />
 
@@ -823,7 +842,145 @@ export function App() {
           </div>
         </section>
       </main>
+
+      <SiteFooter />
     </div>
+  );
+}
+
+function PublisherPageView({ page }: { page: PublisherPage }) {
+  return (
+    <div className="min-h-screen bg-[#f8fafc] text-slate-950">
+      <header className="border-b bg-white">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-5 sm:px-6 lg:px-8">
+          <a href="/" className="text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline">
+            Free Image Helper
+          </a>
+          <div>
+            <p className="mb-2 text-sm font-medium text-emerald-700">Site information</p>
+            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{page.title.replace(" | Free Image Helper", "")}</h1>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">{page.intro}</p>
+            {page.updatedAt ? <p className="mt-2 text-sm text-slate-500">Last updated: {page.updatedAt}</p> : null}
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-5xl gap-5 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:px-8">
+        <article className="rounded-md border bg-white p-5">
+          <div className="grid gap-6">
+            {page.sections.map(section => (
+              <section key={section.heading}>
+                <h2 className="text-xl font-semibold text-slate-950">{section.heading}</h2>
+                <div className="mt-3 grid gap-3 text-sm leading-6 text-slate-600">
+                  {section.paragraphs.map(paragraph => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                {section.bullets ? (
+                  <ul className="mt-4 grid gap-2 text-sm leading-6 text-slate-700">
+                    {section.bullets.map(item => (
+                      <li key={item} className="rounded-md bg-slate-50 px-3 py-2">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+          </div>
+        </article>
+
+        <aside className="grid content-start gap-4">
+          <nav className="rounded-md border bg-white p-4" aria-label="Site information pages">
+            <h2 className="text-sm font-semibold uppercase tracking-normal text-slate-500">Site pages</h2>
+            <ul className="mt-3 grid gap-2 text-sm">
+              {publisherPages.map(item => (
+                <li key={item.slug}>
+                  <a className="text-emerald-800 underline-offset-4 hover:underline" href={item.path}>
+                    {item.navLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav className="rounded-md border bg-white p-4" aria-label="Image tool pages">
+            <h2 className="text-sm font-semibold uppercase tracking-normal text-slate-500">Image tasks</h2>
+            <ul className="mt-3 grid gap-2 text-sm">
+              {searchIntentPages.slice(0, 5).map(item => (
+                <li key={item.slug}>
+                  <a className="text-emerald-800 underline-offset-4 hover:underline" href={item.path}>
+                    {item.phrase}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="mt-8 border-t bg-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm text-slate-600 sm:px-6 lg:px-8">
+        <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Footer">
+          <a className="font-medium text-emerald-800 underline-offset-4 hover:underline" href="/">
+            Image tool
+          </a>
+          {publisherPages.map(page => (
+            <a key={page.slug} className="font-medium text-emerald-800 underline-offset-4 hover:underline" href={page.path}>
+              {page.navLabel}
+            </a>
+          ))}
+        </nav>
+        <p>
+          Free Image Helper is advertising supported. Ads, when enabled, are labeled as advertisements and explained in
+          the Privacy Policy.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+function getIntentHeading(page: SearchIntentPage) {
+  return page.title.replace(" | Free Image Helper", "");
+}
+
+function PublisherIntro({ page }: { page?: SearchIntentPage }) {
+  const { t } = useTranslation();
+  const heading = page
+    ? t(`intentPages.${page.slug}.title`, { defaultValue: getIntentHeading(page) })
+    : t("publisherIntro.title", {
+        defaultValue: "Resize, convert, and compress images with practical settings",
+      });
+  const body = page
+    ? t(`intentPages.${page.slug}.summary`, { defaultValue: page.summary })
+    : t("publisherIntro.body", {
+        defaultValue:
+          "Free Image Helper is built for common image jobs: reducing file size for forms, preparing photos for websites, converting formats for compatibility, and making square profile images without creating an account.",
+      });
+
+  return (
+    <section className="grid gap-4 rounded-md border bg-white p-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.55fr)]">
+      <div>
+        <p className="text-sm font-medium text-emerald-700">
+          {t("publisherIntro.eyebrow", { defaultValue: "Image editing guidance" })}
+        </p>
+        <h2 className="mt-1 text-2xl font-semibold leading-tight text-slate-950">{heading}</h2>
+        <p className="mt-3 text-sm leading-6 text-slate-600">{body}</p>
+      </div>
+      <ul className="grid gap-2 text-sm leading-6 text-slate-700">
+        {publisherChecklist.map((item, index) => (
+          <li key={item} className="rounded-md bg-slate-50 px-3 py-2">
+            {t(`publisherIntro.checklist.${index}`, { defaultValue: item })}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -848,6 +1005,38 @@ function Metric({ label, value }: { label: string; value: string }) {
       <p className="text-xs font-medium text-slate-500">{label}</p>
       <p className="mt-1 break-words text-sm font-semibold text-slate-950">{value}</p>
     </div>
+  );
+}
+
+function GuidanceSection() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="mt-6">
+      <div className="mb-4 max-w-3xl">
+        <h2 className="text-lg font-semibold">
+          {t("contentGuides.title", { defaultValue: "Practical image guidance" })}
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          {t("contentGuides.body", {
+            defaultValue:
+              "Use these rules of thumb before choosing resize, format, and quality settings. They help keep images useful for real upload destinations instead of only chasing the smallest possible file.",
+          })}
+        </p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {contentGuides.map(guide => (
+          <article key={guide.slug} className="rounded-md border bg-white p-5">
+            <h3 className="text-base font-semibold text-slate-950">
+              {t(`contentGuides.items.${guide.slug}.title`, { defaultValue: guide.title })}
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              {t(`contentGuides.items.${guide.slug}.body`, { defaultValue: guide.body })}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -905,6 +1094,14 @@ function SearchIntentDetail({ page }: { page: SearchIntentPage }) {
           </li>
         ))}
       </ol>
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
+        {page.guidance.map(guide => (
+          <article key={guide.title} className="rounded-md bg-slate-50 p-4">
+            <h3 className="text-base font-semibold text-slate-950">{guide.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{guide.body}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -923,8 +1120,10 @@ function AdSlot({
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const slot = config?.adSlots[placement] ?? "";
   const adsenseClient = config?.adsenseClient ?? "";
+  const configLoaded = config !== null;
   const loadsAdsense = config ? canLoadAdsense(config) : false;
   const shouldRenderAd = Boolean(loadsAdsense && slot && adsenseClient);
+  const adFrameClass = placement === "inline" ? "min-h-[300px] sm:min-h-[320px]" : "min-h-64";
 
   useEffect(() => {
     let active = true;
@@ -962,24 +1161,22 @@ function AdSlot({
     window.adsbygoogle.push({});
   }, [adsenseClient, shouldRenderAd, slot]);
 
-  if (!shouldRenderAd && !reserveSpace) return null;
+  if (!shouldRenderAd && (configLoaded || !reserveSpace)) return null;
 
   return (
-    <div className={`rounded-md border bg-white p-3 ${className}`}>
-      <p className="mb-2 text-xs font-medium text-slate-500">{t("ads.advertisement")}</p>
+    <div className={`rounded-md border bg-white p-3 shadow-sm ${className}`} aria-label={t("ads.advertisement")}>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-normal text-slate-500">{t("ads.advertisement")}</p>
       {shouldRenderAd ? (
         <ins
           ref={adRef}
-          className="adsbygoogle block min-h-64 w-full"
+          className={`adsbygoogle block w-full ${adFrameClass}`}
           data-ad-client={adsenseClient}
           data-ad-slot={slot}
           data-ad-format="auto"
           data-full-width-responsive="true"
         />
       ) : (
-        <div className="flex min-h-64 items-center justify-center rounded-md bg-slate-100 text-xs text-slate-500">
-          {t("ads.space")}
-        </div>
+        <div className={`w-full rounded-md bg-slate-100 ${adFrameClass}`} aria-hidden="true" />
       )}
     </div>
   );
