@@ -44,6 +44,12 @@ function escapeHtml(value: string) {
   return escapeAttribute(value).replaceAll(">", "&gt;");
 }
 
+function compactSentence(value: string) {
+  const [firstSentence] = value.split(". ");
+  if (!firstSentence) return value;
+  return firstSentence.endsWith(".") ? firstSentence : `${firstSentence}.`;
+}
+
 function getAmpUrl(siteUrl: string, pathname: string) {
   const origin = new URL(normalizeSiteUrl(siteUrl)).origin;
   if (pathname === "/") return `${origin}/amp/`;
@@ -102,43 +108,43 @@ function renderStaticFallback(pathname: string) {
     "Resize, convert, and compress images online with no account. Prepare photos for forms, websites, email, product listings, and profile pictures.";
   const checklist = page?.steps ?? [...publisherChecklist];
 
-  return `<main class="mx-auto grid max-w-5xl gap-6 px-4 py-8 text-slate-950">
+  return `<main class="mx-auto grid max-w-5xl gap-4 px-4 py-6 text-slate-950">
         <header class="rounded-md border bg-white p-5">
           <p class="text-sm font-medium text-emerald-700">Free online image tool</p>
           <h1 class="mt-1 text-3xl font-semibold leading-tight">${escapeHtml(heading)}</h1>
-          <p class="mt-3 text-sm leading-6 text-slate-600">${escapeHtml(summary)}</p>
-          <ul class="mt-4 grid gap-2 text-sm leading-6 text-slate-700">
+          <p class="mt-2 text-sm leading-6 text-slate-600">${escapeHtml(summary)}</p>
+          <ul class="mt-3 flex flex-wrap gap-2 text-sm leading-6 text-slate-700">
             ${checklist.map(item => `<li class="rounded-md bg-slate-50 px-3 py-2">${escapeHtml(item)}</li>`).join("\n            ")}
           </ul>
         </header>
-        <section class="rounded-md border bg-white p-5">
-          <h2 class="text-lg font-semibold">Practical image guidance</h2>
-          <div class="mt-4 grid gap-4 md:grid-cols-3">
+        <details class="rounded-md border bg-white p-4">
+          <summary class="cursor-pointer text-sm font-semibold text-emerald-800">Practical image guidance</summary>
+          <div class="mt-4 grid gap-3 md:grid-cols-3">
             ${contentGuides
               .map(
-                guide => `<article class="rounded-md bg-slate-50 p-4">
+                guide => `<article class="rounded-md bg-slate-50 p-3">
               <h3 class="text-base font-semibold">${escapeHtml(guide.title)}</h3>
               <p class="mt-2 text-sm leading-6 text-slate-600">${escapeHtml(guide.body)}</p>
             </article>`,
               )
               .join("\n            ")}
           </div>
-        </section>
+        </details>
         ${
           page
-            ? `<section class="rounded-md border bg-white p-5">
-          <h2 class="text-lg font-semibold">Specific advice for ${escapeHtml(page.phrase)}</h2>
-          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            ? `<details class="rounded-md border bg-white p-4">
+          <summary class="cursor-pointer text-sm font-semibold text-emerald-800">Specific advice for ${escapeHtml(page.phrase)}</summary>
+          <div class="mt-4 grid gap-3 md:grid-cols-2">
             ${page.guidance
               .map(
-                guide => `<article class="rounded-md bg-slate-50 p-4">
+                guide => `<article class="rounded-md bg-slate-50 p-3">
               <h3 class="text-base font-semibold">${escapeHtml(guide.title)}</h3>
               <p class="mt-2 text-sm leading-6 text-slate-600">${escapeHtml(guide.body)}</p>
             </article>`,
               )
               .join("\n            ")}
           </div>
-        </section>`
+        </details>`
             : ""
         }
       </main>`;
@@ -285,7 +291,7 @@ ${structuredData}
         <h2>Practical image guidance</h2>
         <div class="grid">
           ${contentGuides
-            .map(guide => `<article class="task"><h3>${escapeHtml(guide.title)}</h3><p>${escapeHtml(guide.body)}</p></article>`)
+            .map(guide => `<article class="task"><h3>${escapeHtml(guide.title)}</h3><p>${escapeHtml(compactSentence(guide.body))}</p></article>`)
             .join("\n          ")}
         </div>
       </section>
@@ -295,7 +301,7 @@ ${structuredData}
         <h2>Specific advice for ${escapeHtml(page.phrase)}</h2>
         <div class="grid">
           ${page.guidance
-            .map(guide => `<article class="task"><h3>${escapeHtml(guide.title)}</h3><p>${escapeHtml(guide.body)}</p></article>`)
+            .map(guide => `<article class="task"><h3>${escapeHtml(guide.title)}</h3><p>${escapeHtml(compactSentence(guide.body))}</p></article>`)
             .join("\n          ")}
         </div>
       </section>`

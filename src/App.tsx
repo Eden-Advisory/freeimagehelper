@@ -19,8 +19,6 @@ import { useTranslation } from "react-i18next";
 import "./index.css";
 import { defaultLanguage, supportedLanguages, type SupportedLanguage } from "./locales";
 import {
-  contentGuides,
-  publisherChecklist,
   publisherPages,
   searchIntentPages,
   type PublisherPage,
@@ -400,13 +398,14 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-950">
       <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-          <div className="max-w-3xl">
-            <p className="mb-2 text-sm font-medium text-emerald-700">{t("app.tagline")}</p>
-            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{t("app.name")}</h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              {t("app.description")}
-            </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div>
+            <p className="text-sm font-medium text-emerald-700">{t("app.tagline")}</p>
+            <h1 className="mt-1 text-balance text-2xl font-semibold leading-tight sm:text-3xl">{t("app.name")}</h1>
+            <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-700">
+              <span className="rounded-md bg-slate-100 px-2 py-1">{t("badges.noSignUp")}</span>
+              <span className="rounded-md bg-slate-100 px-2 py-1">{t("badges.noStoredFiles")}</span>
+            </div>
           </div>
           <div className="flex flex-col gap-3 lg:items-end">
             {languageOptions.length > 1 ? (
@@ -429,21 +428,12 @@ export function App() {
                 </Select>
               </div>
             ) : null}
-            <div className="flex flex-wrap gap-2 text-sm text-slate-700 lg:justify-end">
-              <span className="rounded-md border bg-slate-50 px-3 py-2">{t("badges.noSignUp")}</span>
-              <span className="rounded-md border bg-slate-50 px-3 py-2">{t("badges.noPaywall")}</span>
-              <span className="rounded-md border bg-slate-50 px-3 py-2">{t("badges.noStoredFiles")}</span>
-            </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <AdSlot placement="inline" className="mb-4 lg:hidden" />
-
-        <PublisherIntro page={activeIntentPage} />
-
-        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <main className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
           <section className="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.65fr)]">
             <Card className="rounded-md">
               <CardHeader>
@@ -782,65 +772,18 @@ export function App() {
           </section>
 
           <aside className="grid content-start gap-4">
+            <CompactTaskNav activePage={activeIntentPage} />
             <AdSlot placement="sidebar" className="hidden lg:grid" />
-            <div className="rounded-md border bg-white p-4">
-              <h2 className="text-lg font-semibold">{t("searchTasks.title")}</h2>
-              <ul className="mt-3 grid gap-2 text-sm leading-6 text-slate-700">
-                {searchIntentPages.slice(0, 6).map(page => (
-                  <li key={page.slug}>
-                    <a className="text-emerald-800 underline-offset-4 hover:underline" href={page.path}>
-                      {t(`intentPages.${page.slug}.phrase`, { defaultValue: page.phrase })}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </aside>
         </div>
 
-        <section className="mt-6 grid gap-4 md:grid-cols-3">
-          <InfoBlock
-            title={t("info.resize.title")}
-            body={t("info.resize.body")}
-          />
-          <InfoBlock
-            title={t("info.webp.title")}
-            body={t("info.webp.body")}
-          />
-          <InfoBlock
-            title={t("info.free.title")}
-            body={t("info.free.body")}
-          />
-        </section>
+        <AdSlot placement="inline" className="mt-4 lg:hidden" />
 
         {activeIntentPage ? <SearchIntentDetail page={activeIntentPage} /> : <SearchIntentIndex />}
 
-        <GuidanceSection />
-
         <AdSlot placement="content" className="mt-6" reserveSpace={false} />
 
-        <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,0.75fr)_minmax(320px,0.5fr)]">
-          <div className="rounded-md border bg-white p-5">
-            <h2 className="text-lg font-semibold">{t("faq.title")}</h2>
-            <div className="mt-4 grid gap-4">
-              {faqItemKeys.map(key => (
-                <article key={key} className="grid gap-1">
-                  <h3 className="text-sm font-semibold text-slate-950">{t(`faq.items.${key}.question`)}</h3>
-                  <p className="text-sm leading-6 text-slate-600">{t(`faq.items.${key}.answer`)}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-md border bg-white p-5">
-            <h2 className="text-lg font-semibold">{t("workflow.title")}</h2>
-            <ol className="mt-4 grid gap-3 text-sm leading-6 text-slate-700">
-              {workflowStepKeys.map(key => (
-                <li key={key}>{t(`workflow.steps.${key}`)}</li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <CompactHelp />
       </main>
 
       <SiteFooter />
@@ -946,40 +889,60 @@ function SiteFooter() {
   );
 }
 
-function getIntentHeading(page: SearchIntentPage) {
-  return page.title.replace(" | Free Image Helper", "");
-}
-
-function PublisherIntro({ page }: { page?: SearchIntentPage }) {
+function CompactTaskNav({ activePage }: { activePage?: SearchIntentPage }) {
   const { t } = useTranslation();
-  const heading = page
-    ? t(`intentPages.${page.slug}.title`, { defaultValue: getIntentHeading(page) })
-    : t("publisherIntro.title", {
-        defaultValue: "Resize, convert, and compress images with practical settings",
-      });
-  const body = page
-    ? t(`intentPages.${page.slug}.summary`, { defaultValue: page.summary })
-    : t("publisherIntro.body", {
-        defaultValue:
-          "Free Image Helper is built for common image jobs: reducing file size for forms, preparing photos for websites, converting formats for compatibility, and making square profile images without creating an account.",
-      });
 
   return (
-    <section className="grid gap-4 rounded-md border bg-white p-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,0.55fr)]">
-      <div>
-        <p className="text-sm font-medium text-emerald-700">
-          {t("publisherIntro.eyebrow", { defaultValue: "Image editing guidance" })}
-        </p>
-        <h2 className="mt-1 text-2xl font-semibold leading-tight text-slate-950">{heading}</h2>
-        <p className="mt-3 text-sm leading-6 text-slate-600">{body}</p>
-      </div>
-      <ul className="grid gap-2 text-sm leading-6 text-slate-700">
-        {publisherChecklist.map((item, index) => (
-          <li key={item} className="rounded-md bg-slate-50 px-3 py-2">
-            {t(`publisherIntro.checklist.${index}`, { defaultValue: item })}
-          </li>
-        ))}
+    <nav className="rounded-md border bg-white p-3" aria-label={t("searchTasks.title")}>
+      <h2 className="text-sm font-semibold text-slate-950">{t("searchTasks.title")}</h2>
+      <ul className="mt-2 flex flex-wrap gap-2 text-sm lg:grid">
+        {searchIntentPages.slice(0, 6).map(page => {
+          const isActive = activePage?.slug === page.slug;
+          return (
+            <li key={page.slug}>
+              <a
+                className={`block rounded-md px-3 py-2 underline-offset-4 hover:underline ${
+                  isActive ? "bg-emerald-50 font-semibold text-emerald-900" : "bg-slate-50 text-emerald-800"
+                }`}
+                href={page.path}
+              >
+                {t(`intentPages.${page.slug}.phrase`, { defaultValue: page.phrase })}
+              </a>
+            </li>
+          );
+        })}
       </ul>
+    </nav>
+  );
+}
+
+function CompactHelp() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="mt-5 rounded-md border bg-white p-4">
+      <details>
+        <summary className="cursor-pointer list-none text-sm font-semibold text-slate-950">
+          {t("faq.title")} / {t("workflow.title")}
+        </summary>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-3">
+            {faqItemKeys.map(key => (
+              <article key={key} className="grid gap-1 text-sm">
+                <h3 className="font-semibold text-slate-950">{t(`faq.items.${key}.question`)}</h3>
+                <p className="text-pretty leading-6 text-slate-600">{t(`faq.items.${key}.answer`)}</p>
+              </article>
+            ))}
+          </div>
+          <ol className="grid content-start gap-2 text-sm leading-6 text-slate-700">
+            {workflowStepKeys.map(key => (
+              <li key={key} className="rounded-md bg-slate-50 px-3 py-2">
+                {t(`workflow.steps.${key}`)}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </details>
     </section>
   );
 }
@@ -990,7 +953,7 @@ function PreviewPanel({ title, url, emptyText, imageAlt }: { title: string; url:
       <p className="text-sm font-medium text-slate-700">{title}</p>
       <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md border bg-slate-100">
         {url ? (
-          <img src={url} alt={imageAlt} className="h-full w-full object-contain" />
+          <img src={url} alt={imageAlt} className="h-full w-full object-contain outline outline-1 -outline-offset-1 outline-black/10" />
         ) : (
           <p className="px-6 text-center text-sm text-slate-500">{emptyText}</p>
         )}
@@ -1008,66 +971,20 @@ function Metric({ label, value }: { label: string; value: string }) {
   );
 }
 
-function GuidanceSection() {
-  const { t } = useTranslation();
-
-  return (
-    <section className="mt-6">
-      <div className="mb-4 max-w-3xl">
-        <h2 className="text-lg font-semibold">
-          {t("contentGuides.title", { defaultValue: "Practical image guidance" })}
-        </h2>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          {t("contentGuides.body", {
-            defaultValue:
-              "Use these rules of thumb before choosing resize, format, and quality settings. They help keep images useful for real upload destinations instead of only chasing the smallest possible file.",
-          })}
-        </p>
-      </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {contentGuides.map(guide => (
-          <article key={guide.slug} className="rounded-md border bg-white p-5">
-            <h3 className="text-base font-semibold text-slate-950">
-              {t(`contentGuides.items.${guide.slug}.title`, { defaultValue: guide.title })}
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              {t(`contentGuides.items.${guide.slug}.body`, { defaultValue: guide.body })}
-            </p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function InfoBlock({ title, body }: { title: string; body: string }) {
-  return (
-    <article className="rounded-md border bg-white p-5">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{body}</p>
-    </article>
-  );
-}
-
 function SearchIntentIndex() {
   const { t } = useTranslation();
 
   return (
-    <section className="mt-6 rounded-md border bg-white p-5">
-      <h2 className="text-lg font-semibold">{t("searchIntentIndex.title")}</h2>
-      <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+    <section className="mt-5 rounded-md border bg-white p-4">
+      <h2 className="text-sm font-semibold text-slate-950">{t("searchIntentIndex.title")}</h2>
+      <div className="mt-3 flex flex-wrap gap-2">
         {searchIntentPages.map(page => (
           <a
             key={page.slug}
             href={page.path}
-            className="rounded-md border bg-slate-50 p-4 text-sm transition hover:border-emerald-500 hover:bg-emerald-50"
+            className="rounded-md bg-slate-50 px-3 py-2 text-sm font-medium text-emerald-800 underline-offset-4 hover:bg-emerald-50 hover:underline"
           >
-            <span className="font-semibold text-slate-950">
-              {t(`intentPages.${page.slug}.phrase`, { defaultValue: page.phrase })}
-            </span>
-            <span className="mt-2 block leading-6 text-slate-600">
-              {t(`intentPages.${page.slug}.summary`, { defaultValue: page.summary })}
-            </span>
+            {t(`intentPages.${page.slug}.phrase`, { defaultValue: page.phrase })}
           </a>
         ))}
       </div>
@@ -1079,29 +996,34 @@ function SearchIntentDetail({ page }: { page: SearchIntentPage }) {
   const { t } = useTranslation();
 
   return (
-    <section className="mt-6 rounded-md border bg-white p-5">
-      <p className="text-sm font-medium text-emerald-700">{t("searchIntentDetail.eyebrow")}</p>
-      <h2 className="mt-1 text-2xl font-semibold">
+    <section className="mt-5 rounded-md border bg-white p-4">
+      <p className="text-xs font-semibold uppercase tracking-normal text-emerald-700">{t("searchIntentDetail.eyebrow")}</p>
+      <h2 className="mt-1 text-balance text-xl font-semibold">
         {t(`intentPages.${page.slug}.title`, { defaultValue: page.title.replace(" | Free Image Helper", "") })}
       </h2>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
+      <p className="mt-2 max-w-3xl text-pretty text-sm leading-6 text-slate-600">
         {t(`intentPages.${page.slug}.summary`, { defaultValue: page.summary })}
       </p>
-      <ol className="mt-4 grid gap-3 text-sm leading-6 text-slate-700 md:grid-cols-3">
+      <ol className="mt-3 grid gap-2 text-sm leading-6 text-slate-700 md:grid-cols-3">
         {intentStepKeys.map((key, index) => (
-          <li key={key} className="rounded-md bg-slate-50 p-3">
+          <li key={key} className="rounded-md bg-slate-50 px-3 py-2">
             {t(`intentPages.${page.slug}.steps.${key}`, { defaultValue: page.steps[index] ?? "" })}
           </li>
         ))}
       </ol>
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
-        {page.guidance.map(guide => (
-          <article key={guide.title} className="rounded-md bg-slate-50 p-4">
-            <h3 className="text-base font-semibold text-slate-950">{guide.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{guide.body}</p>
-          </article>
-        ))}
-      </div>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer list-none font-semibold text-emerald-800 underline-offset-4 hover:underline">
+          Image tips
+        </summary>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {page.guidance.map(guide => (
+            <article key={guide.title} className="rounded-md bg-slate-50 p-3">
+              <h3 className="font-semibold text-slate-950">{guide.title}</h3>
+              <p className="mt-1 text-pretty leading-6 text-slate-600">{guide.body}</p>
+            </article>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
